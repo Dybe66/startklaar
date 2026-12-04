@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Startklaar — Betaalbaar &amp; met vertrouwen de eerste eigen plek inrichten</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Wachtwoordpoort (Hoofdstuk 5 Werkdossier P2) -->
+  <div id="password-gate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <img src="logo.png" alt="Startklaar logo" class="gate-logo" />
+      <span class="gate-badge">Prototype P2 Digital Commerce · Designteam C3</span>
+      <h1 id="gate-title" style="font-size: 1.65rem;">Toegang tot Startklaar Prototype</h1>
+      <p style="color: var(--text-muted); margin-bottom: 0.5rem;">
+        Dit werkende 8-pagina webshop-prototype hoort bij Hoofdstuk 5 van het werkdossier van Startklaar (Avans Hogeschool).
+      </p>
+      <form id="gate-form" class="gate-form">
+        <div>
+          <label for="gate-input">Wachtwoord</label>
+          <input id="gate-input" type="password" placeholder="Vul wachtwoord in..." autocomplete="off" required />
+        </div>
+        <div id="gate-error" class="gate-error">
+          Onjuist wachtwoord. Gebruik <strong>startklaar</strong> om het prototype te openen.
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Prototype openen</button>
+      </form>
+      <div class="gate-hint">
+        <strong>Voor docent &amp; testpanel:</strong> wachtwoord is <code>startklaar</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bovenste vertrouwensbalk (Designprincipes 1, 2, 3) -->
+  <div class="top-trust-bar">
+    <div class="top-trust-inner">
+      <span>✓ Vooraf één totaalprijs incl. btw/margeregeling</span>
+      <span>✓ Eerst zien &amp; voelen in onze Startklaar-showhoek</span>
+      <span>✓ Centrale loods Boxtel · Den Bosch, Eindhoven &amp; Tilburg</span>
+      <span>✓ 20–30% terugkoop in geld na 2–4 jaar</span>
+    </div>
+  </div>
+
+  <!-- Hoofdheader -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" onclick="navigate('/')" role="button" tabindex="0">
+        <img src="logo.png" alt="Startklaar" />
+        <span>Startklaar</span>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu openen">☰ Menu</button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Hoofdnavigatie">
+        <button class="nav-link" data-route="/" onclick="navigate('/')">Home</button>
+        <button class="nav-link" data-route="/ai-hulp" onclick="navigate('/ai-hulp')">AI-Inrichtingshulp</button>
+        <button class="nav-link" data-route="/pakketten" onclick="navigate('/pakketten')">Pakketten</button>
+        <button class="nav-link" data-route="/samen/GEZIN-48U" onclick="navigate('/samen/GEZIN-48U')">Samen kiezen</button>
+        <button class="nav-link" data-route="/hoek" onclick="navigate('/hoek')">Showhoek &amp; QR</button>
+        <button class="nav-link" data-route="/terugkoop" onclick="navigate('/terugkoop')">Terugkoop</button>
+        <button class="nav-link" data-route="/partners" onclick="navigate('/partners')">Partners</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" onclick="navigate('/checkout')" aria-label="Naar winkelmand en checkout">
+          Winkelmand <span id="cart-count" class="cart-count">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prototype routebalk (snel schakelen tussen alle 8 verplichte routes) -->
+  <div class="proto-bar">
+    <div class="proto-bar-inner">
+      <span><strong>8-Pagina Prototype:</strong> <span id="current-route-label">/</span></span>
+      <div class="route-pills" id="route-pills">
+        <button class="route-pill" data-pill="/" onclick="navigate('/')">1. /</button>
+        <button class="route-pill" data-pill="/ai-hulp" onclick="navigate('/ai-hulp')">2. /ai-hulp</button>
+        <button class="route-pill" data-pill="/pakketten" onclick="navigate('/pakketten')">3. /pakketten</button>
+        <button class="route-pill" data-pill="/product" onclick="navigate('/product/basis-warm-hout')">4. /product/[id]</button>
+        <button class="route-pill" data-pill="/samen" onclick="navigate('/samen/GEZIN-48U')">5. /samen/[code]</button>
+        <button class="route-pill" data-pill="/hoek" onclick="navigate('/hoek')">6. /hoek &amp; /paspoort</button>
+        <button class="route-pill" data-pill="/checkout" onclick="navigate('/checkout')">7. /checkout</button>
+        <button class="route-pill" data-pill="/terugkoop" onclick="navigate('/terugkoop')">8. /terugkoop &amp; /partners</button>
+        <button class="route-pill" onclick="lockGate()" title="Wachtwoordpoort opnieuw tonen">🔒 Poort</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hoofdinhoud (dynamisch gerenderd per route) -->
+  <main id="app" class="container" aria-live="polite"></main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Startklaar</h4>
+        <p style="font-size: 0.94rem; margin-bottom: 0.75rem;">
+          Samen met vertrouwen de eerste eigen plek betaalbaar en circulair inrichten. Centrale loods in Boxtel voor ’s-Hertogenbosch, Eindhoven en Tilburg.
+        </p>
+        <span style="font-size: 0.86rem; opacity: 0.85;">Avans Hogeschool · P2 Digital Commerce · Designteam C3</span>
+      </div>
+      <div>
+        <h4>Ontdek &amp; Kies</h4>
+        <button class="footer-link" onclick="navigate('/ai-hulp')">AI-Inrichtingshulp</button>
+        <button class="footer-link" onclick="navigate('/pakketten')">Pakket Basis &amp; Compleet</button>
+        <button class="footer-link" onclick="navigate('/samen/GEZIN-48U')">Samen-kiezen 48u deellink</button>
+        <button class="footer-link" onclick="navigate('/hoek')">Startklaar-showhoek &amp; QR</button>
+      </div>
+      <div>
+        <h4>Zekerheid &amp; Recht</h4>
+        <button class="footer-link" onclick="navigate('/checkout')">14 dagen bedenktijd &amp; retour (€ 49)</button>
+        <button class="footer-link" onclick="navigate('/checkout')">12 maanden Startklaar-garantie</button>
+        <button class="footer-link" onclick="navigate('/terugkoop')">20–30% terugkoop in geld</button>
+        <button class="footer-link" onclick="navigate('/partners')">AVG-proof trenddata &amp; partners</button>
+      </div>
+      <div>
+        <h4>Locaties</h4>
+        <p style="font-size: 0.92rem; margin-bottom: 0.5rem;">
+          <strong>Startklaar-showhoek:</strong><br />
+          Kringloopwinkel ’s-Hertogenbosch<br />
+          Di–Za: 10:00 – 17:00 uur
+        </p>
+        <p style="font-size: 0.92rem; margin-bottom: 0;">
+          <strong>Centrale loods (afhalen):</strong><br />
+          Industrieweg Boxtel (op afspraak)
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Prijzen altijd inclusief btw (21% op nieuw &amp; bezorging) en btw-margeregeling (tweedehands meubels).</span>
+      <span>Geen agressieve koopdruk · Echte maten &amp; foto’s</span>
+    </div>
+  </footer>
+
+  <!-- Foto Lightbox Modal (elk meubel groot op foto bekijken) -->
+  <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" onclick="if(event.target===this) closePhotoModal()">
+    <div class="photo-modal-card">
+      <img id="photo-modal-img" class="photo-modal-img" src="" alt="" />
+      <div class="photo-modal-info">
+        <div>
+          <strong id="photo-modal-title" style="font-size:1.15rem; color:var(--primary); display:block;"></strong>
+          <span id="photo-modal-meta" style="font-size:0.92rem; color:var(--text-muted);"></span>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="closePhotoModal()">Sluiten ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notificatie -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
