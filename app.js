@@ -225,8 +225,8 @@ const STATE = {
   buybackOrder: "SK-2026-0042",
   buybackPkg: "basis",
   buybackState: "goed", // goed (30%) | licht (20%)
-  buybackPhotosUploaded: false,
-  buybackSlot: "Donderdag 25 juni (09:00–13:00)",
+  buybackPhotos: [],
+  buybackSlot: "",
   buybackSubmitted: false,
   // Partners (B2B)
   partnerLoggedIn: false
@@ -365,11 +365,25 @@ function getRoute() {
   return raw.startsWith("/") ? raw : "/" + raw;
 }
 
+function setMobileMenuOpen(open) {
+  document.getElementById("main-nav").classList.toggle("open", open);
+  const menuButton = document.getElementById("mobile-menu-btn");
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
+}
+
+function resetNavigation() {
+  setMobileMenuOpen(false);
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
 function navigate(path) {
-  window.location.hash = "#" + path;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  const nav = document.getElementById("main-nav");
-  if (nav) nav.classList.remove("open");
+  const hash = "#" + path;
+  if (window.location.hash === hash) {
+    resetNavigation();
+    return;
+  }
+  window.location.hash = hash;
 }
 
 function updateActiveNav(route) {
@@ -534,6 +548,28 @@ function renderHome() {
           <p><strong>“12 maanden garantie + 20–30% terugkoop.”</strong></p>
           <p class="small muted">“Fijn dat het geen duur huurcontract is, maar eigen spullen die na de studie gewoon weer gratis worden opgehaald.” — <em>Peter (48), Tilburg</em></p>
         </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Veelgestelde vragen</h2>
+      <div class="faq-list">
+        <details class="card disclosure">
+          <summary>Zijn alle meubels tweedehands?</summary>
+          <p>De meubels zijn tweedehands en gecontroleerd. Bij een kamerpakket zit een nieuw, verzegeld matras.</p>
+        </details>
+        <details class="card disclosure">
+          <summary>Kan ik de meubels eerst bekijken?</summary>
+          <p>Ja, in de <a href="#/showhoek">showhoek</a> kun je de meubels bekijken en voelen.</p>
+        </details>
+        <details class="card disclosure">
+          <summary>Wat kost bezorgen en monteren?</summary>
+          <p>Afhalen in Boxtel is gratis. Bezorgen en monteren kost € 99 op de begane grond of met lift, en € 129 als we de trap op moeten.</p>
+        </details>
+        <details class="card disclosure">
+          <summary>Hoe werkt terugkoop?</summary>
+          <p>Na 2 tot 4 jaar kun je terugkoop aanvragen. Afhankelijk van de staat krijg je 20% tot 30% van de meubelwaarde terug. <a href="#/terugkoop">Bekijk de voorwaarden</a>.</p>
+        </details>
       </div>
     </section>
   `;
@@ -1362,24 +1398,31 @@ function renderTerugkoop() {
   const pkg = DATA.packages[STATE.buybackPkg];
   const pct = STATE.buybackState === "goed" ? 0.3 : 0.2;
   const payout = Math.round(pkg.furnitureValue * pct);
+  const orderNumber = STATE.buybackOrder.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  const pickupPreferences = ["Donderdag (09:00–13:00)", "Zaterdag (13:00–17:00)"];
 
   return `
     <div class="breadcrumb">
       <a href="#/">Home</a> <span>›</span> <span>Terugkoop-portaal</span>
     </div>
     <h1>Circulair Terugkoop-portaal</h1>
-    <p class="muted">Na 2–4 jaar met één klik 20–30% van de meubelwaarde terug in echt geld — en gratis thuis opgehaald.</p>
+    <p class="muted">Na 2–4 jaar krijg je 20% tot 30% van de meubelwaarde terug.</p>
 
-    <div class="notice notice-sage">
-      <strong>Voorwaarden:</strong> Geldig na 2–4 jaar op Startklaar-meubels (matras &amp; beddengoed uitgesloten i.v.m. hygiëne). Gratis thuis opgehaald op vaste rijdagen binnen Den Bosch–Eindhoven–Tilburg.
-    </div>
+    <details class="notice notice-sage disclosure">
+      <summary>Voorwaarden</summary>
+      <ul class="bullet-list">
+        <li>Geldig voor Startklaar-meubels, 2 tot 4 jaar na aankoop.</li>
+        <li>Matrassen en beddengoed zijn uitgesloten vanwege hygiëne.</li>
+        <li>Gratis ophalen op vaste rijdagen in de regio Den Bosch, Eindhoven en Tilburg.</li>
+      </ul>
+    </details>
 
     <div class="grid-2">
       <div class="card">
         <h2>1. 1-Klik Terugkoopcalculator &amp; Foto-check</h2>
         <div class="field-group">
           <label for="bb-order">Ordernummer</label>
-          <input id="bb-order" type="text" value="${STATE.buybackOrder}" oninput="STATE.buybackOrder=this.value" />
+          <input id="bb-order" type="text" value="${orderNumber}" oninput="STATE.buybackOrder=this.value" />
         </div>
         <div class="field-group">
           <label>Oorspronkelijk pakket</label>
@@ -1393,29 +1436,35 @@ function renderTerugkoop() {
           <div class="radio-stack">
             <label class="radio-card ${STATE.buybackState === "goed" ? "selected" : ""}">
               <input type="radio" name="bb-st" ${STATE.buybackState === "goed" ? "checked" : ""} onchange="STATE.buybackState='goed'; render();" />
-              <span><strong>Goede staat — 30% in echt geld</strong></span>
+              <span><strong>Goede staat — 30%</strong></span>
             </label>
             <label class="radio-card ${STATE.buybackState === "licht" ? "selected" : ""}">
               <input type="radio" name="bb-st" ${STATE.buybackState === "licht" ? "checked" : ""} onchange="STATE.buybackState='licht'; render();" />
-              <span><strong>Lichte gebruikssporen — 20% in echt geld</strong></span>
+              <span><strong>Lichte gebruikssporen — 20%</strong></span>
             </label>
           </div>
         </div>
         <div class="field-group">
-          <label>Vooraf foto-check (voorkomt loze ritten)</label>
-          <button type="button" class="btn btn-secondary btn-block" onclick="STATE.buybackPhotosUploaded=true; showToast('4 overzichtsfoto’s geüpload voor foto-check'); render();">
-            ${STATE.buybackPhotosUploaded ? "✓ 4 foto's geüpload (klaar voor controle)" : "📷 Upload 4 overzichtsfoto’s van de meubels"}
-          </button>
+          <strong>Vooraf foto-check</strong>
+          <ul id="bb-photo-guide" class="bullet-list photo-instructions">
+            <li>De voorkant van elk meubel, volledig in beeld.</li>
+            <li>De linker- en rechterzijkant van elk meubel.</li>
+            <li>Close-ups van krassen, vlekken of andere schade, als die er zijn.</li>
+          </ul>
+          <input id="bb-photos" type="file" accept="image/*" multiple hidden onchange="STATE.buybackPhotos = Array.from(this.files); document.getElementById('bb-photo-status').textContent = buybackPhotoStatus();" />
+          <button type="button" class="btn btn-secondary btn-block" aria-describedby="bb-photo-guide" onclick="document.getElementById('bb-photos').click();">Upload foto’s</button>
+          <p id="bb-photo-status" class="small muted" role="status">${buybackPhotoStatus()}</p>
         </div>
         <div class="field-group">
-          <label for="bb-slot">Gratis ophaalslot (elektrische rijdag)</label>
-          <select id="bb-slot" onchange="STATE.buybackSlot=this.value">
-            <option ${STATE.buybackSlot === "Donderdag 25 juni (09:00–13:00)" ? "selected" : ""}>Donderdag 25 juni (09:00–13:00)</option>
-            <option ${STATE.buybackSlot === "Zaterdag 27 juni (13:00–17:00)" ? "selected" : ""}>Zaterdag 27 juni (13:00–17:00)</option>
+          <label for="bb-slot">Voorkeur voor ophalen (optioneel)</label>
+          <select id="bb-slot" aria-describedby="bb-slot-help" onchange="STATE.buybackSlot=this.value">
+            <option value="">Geen voorkeur</option>
+            ${pickupPreferences.map((slot) => `<option ${STATE.buybackSlot === slot ? "selected" : ""}>${slot}</option>`).join("")}
           </select>
+          <p id="bb-slot-help" class="small muted">We bevestigen het ophaalmoment pas als je aanvraag is goedgekeurd.</p>
         </div>
         <div class="actions">
-          <button type="button" class="btn btn-primary" onclick="STATE.buybackSubmitted=true; showToast('Terugkoopaanvraag ontvangen!'); render();">Terugkoop &amp; gratis ophaal aanvragen</button>
+          <button type="button" class="btn btn-primary" onclick="STATE.buybackSubmitted=true; showToast('Voorbeeld van je aanvraag staat klaar.'); render();">Terugkoop aanvragen</button>
         </div>
       </div>
 
@@ -1424,21 +1473,22 @@ function renderTerugkoop() {
         <div class="notice notice-sage" style="text-align:center; padding: 1.5rem;">
           <span class="small muted">Geschatte uitbetaling op je bankrekening</span>
           <div class="kpi-num">${eur(payout)}</div>
-          <span class="small">(${Math.round(pct * 100)}% op ${eur(pkg.furnitureValue)} meubelwaarde · gratis opgehaald)</span>
+          <span class="small">(${Math.round(pct * 100)}% van ${eur(pkg.furnitureValue)} meubelwaarde)</span>
         </div>
 
         ${STATE.buybackSubmitted ? `
           <div class="notice">
-            <strong>✓ Aanvraag ontvangen (${STATE.buybackOrder})!</strong><br>
-            Na goedkeuring van je foto-check komen we gratis langs op <strong>${STATE.buybackSlot}</strong> en maken we ${eur(payout)} direct over.
+            <strong>Voorbeeld van je terugkoopaanvraag (${orderNumber})</strong><br>
+            ${pickupPreferences.includes(STATE.buybackSlot) ? `Je voorkeur is <strong>${STATE.buybackSlot}</strong>.<br>` : ""}
+            We beoordelen eerst je aanvraag en bevestigen daarna het ophaalmoment.
           </div>
         ` : ""}
 
         <h3>Zo werkt de circulaire lus</h3>
         <ol style="margin:0 0 1rem 1.2rem; padding:0; color:var(--text-muted);">
-          <li>Stuur 4 overzichtsfoto's in voor snelle goedkeuring vooraf.</li>
-          <li>Onze elektrische bus haalt de meubels gratis op tijdens een vaste rit.</li>
-          <li>Je ontvangt 20–30% in echt geld op je bankrekening.</li>
+          <li>Vraag terugkoop aan met foto’s van je meubels.</li>
+          <li>Na goedkeuring plannen we een gratis ophaalrit.</li>
+          <li>Je ontvangt 20% tot 30% van de meubelwaarde op je bankrekening.</li>
           <li>De meubels gaan terug naar loods Boxtel (of WSD Boxtel) voor een volgende student.</li>
         </ol>
         <div class="actions">
@@ -1447,6 +1497,12 @@ function renderTerugkoop() {
       </div>
     </div>
   `;
+}
+
+function buybackPhotoStatus() {
+  const count = STATE.buybackPhotos.length;
+  if (count === 0) return "In deze demo blijven de foto’s op je apparaat.";
+  return `${count} ${count === 1 ? "foto gekozen" : "foto’s gekozen"}. De bestanden blijven op je apparaat.`;
 }
 
 /* ---------- 11. PARTNERS & B2B-TRENDDATA ---------- */
@@ -1602,12 +1658,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const menuBtn = document.getElementById("mobile-menu-btn");
   const nav = document.getElementById("main-nav");
-  if (menuBtn && nav) {
-    menuBtn.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-  }
+  menuBtn.addEventListener("click", () => setMobileMenuOpen(!nav.classList.contains("open")));
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-route]");
+    if (link?.dataset.route === getRoute()) resetNavigation();
+  });
 
   const lbClose = document.getElementById("lightbox-close");
   const lb = document.getElementById("lightbox");
@@ -1618,7 +1673,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  window.addEventListener("hashchange", render);
+  window.addEventListener("hashchange", () => {
+    render();
+    resetNavigation();
+  });
 
   // Live timer-update voor 48u reservering wanneer actief
   setInterval(() => {
