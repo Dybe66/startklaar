@@ -2,7 +2,7 @@
 
 Startklaar is een schoolproject voor P2 Digital Commerce. Het team ontwerpt een circulair woonconcept waarmee ouders en hun kind samen een eerste studentenkamer of studio kunnen inrichten.
 
-**[Open de live demo](https://dybe66.github.io/startklaar/)** · Democode `startklaar`.
+**[Open de live demo](https://dybe66.github.io/startklaar/)**
 
 - [Projectcontext](context/README.md) voor de doelgroep, het aanbod en afspraken over bijdragen.
 - [Websiteprototype](context/website.md) voor de demo, de bronbestanden en de open testpunten.

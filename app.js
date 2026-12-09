@@ -45,13 +45,13 @@ const DATA = {
     "warm-hout": {
       id: "warm-hout",
       name: "Warm Hout",
-      roomImg: "images/studio/kamer-warm-hout.jpg",
+      roomImg: "images/studio/kamer-warm-hout-studio.jpg",
       desc: "Natuurlijke houttinten, warm en huiselijk."
     },
     "licht-rustig": {
       id: "licht-rustig",
       name: "Licht & Rustig",
-      roomImg: "images/studio/kamer-licht-rustig.jpg",
+      roomImg: "images/studio/kamer-licht-rustig-studio.jpg",
       desc: "Lichte tinten, rustig en ruimtelijk."
     }
   },
@@ -257,7 +257,6 @@ const DATA = {
 };
 
 const STATE = {
-  unlocked: sessionStorage.getItem("startklaar_v2_unlocked") === "1",
   // Actieve productdetail-selectie
   detailPkg: "basis",
   detailStyle: "warm-hout",
@@ -289,7 +288,7 @@ const STATE = {
       title: "Pakket Basis — Warm Hout (Direct-Flip)",
       price: 499,
       furnitureValue: 400,
-      img: "images/studio/kamer-warm-hout.jpg"
+      img: "images/studio/kamer-warm-hout-studio.jpg"
     }
   ],
   // 48u Reservering (STANDAARD UIT — pas aan na expliciet klikken in Winkelmand!)
@@ -511,8 +510,8 @@ function renderHome() {
           <a href="#/showhoek" class="btn btn-secondary">Bezoek Showhoek</a>
         </div>
       </div>
-      <div class="hero-img-wrap" onclick="openLightbox('images/studio/kamer-warm-hout.jpg', 'Pakket Basis — Stijl Warm Hout (€ 499)')">
-        <img src="images/studio/kamer-warm-hout.jpg" alt="Ingerichte studentenkamer in stijl Warm Hout" />
+      <div class="hero-img-wrap" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Pakket Basis — Stijl Warm Hout (€ 499)')">
+        <img src="images/studio/kamer-warm-hout-studio.jpg" alt="Ingerichte studentenkamer in stijl Warm Hout" />
         <span class="img-caption">Studio-opstelling · Stijl Warm Hout</span>
       </div>
     </section>
@@ -551,7 +550,7 @@ function renderHome() {
       </div>
       <div class="grid-2">
         <div class="card">
-          <img src="images/studio/kamer-warm-hout.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout.jpg', 'Pakket Basis — € 499')" />
+          <img src="images/studio/kamer-warm-hout-studio.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Pakket Basis — € 499')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
             <h3>Pakket Basis</h3>
             <span class="price-tag">€ 499</span>
@@ -564,7 +563,7 @@ function renderHome() {
           </div>
         </div>
         <div class="card">
-          <img src="images/studio/kamer-licht-rustig.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig.jpg', 'Pakket Compleet — € 699')" />
+          <img src="images/studio/kamer-licht-rustig-studio.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig-studio.jpg', 'Pakket Compleet — € 699')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
             <h3>Pakket Compleet</h3>
             <span class="price-tag">€ 699</span>
@@ -866,7 +865,7 @@ function renderPakketten() {
       <h2>Complete Kamerpakketten</h2>
       <div class="grid-2">
         <div class="card">
-          <img src="images/studio/kamer-warm-hout.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout.jpg', 'Pakket Basis — € 499')" />
+          <img src="images/studio/kamer-warm-hout-studio.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Pakket Basis — € 499')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <h3>Pakket Basis</h3>
             <span class="price-tag">€ 499</span>
@@ -880,7 +879,7 @@ function renderPakketten() {
         </div>
 
         <div class="card">
-          <img src="images/studio/kamer-licht-rustig.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig.jpg', 'Pakket Compleet — € 699')" />
+          <img src="images/studio/kamer-licht-rustig-studio.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig-studio.jpg', 'Pakket Compleet — € 699')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <h3>Pakket Compleet</h3>
             <span class="price-tag">€ 699</span>
@@ -1222,7 +1221,7 @@ function renderShowhoek() {
       <div class="card">
         <span class="badge badge-sage" style="margin-bottom:0.5rem;">Zien &amp; voelen</span>
         <h2>1. Startklaar-showhoek (in lokale kringloop)</h2>
-        <img src="images/studio/kamer-warm-hout.jpg" alt="Startklaar-showhoek voorbeeldkamer" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout.jpg', 'Voorbeeldkamer Warm Hout in de Startklaar-showhoek')" />
+        <img src="images/studio/kamer-warm-hout-studio.jpg" alt="Startklaar-showhoek voorbeeldkamer" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Voorbeeldkamer Warm Hout in de Startklaar-showhoek')" />
         <ul style="margin:0 0 1rem 1.2rem; padding:0;">
           <li>Bekijk voorbeeldopstellingen in <em>Warm Hout</em> en <em>Licht &amp; Rustig</em>.</li>
           <li>Test de stevigheid en lig proef op het nieuwe matras.</li>
@@ -1237,7 +1236,7 @@ function renderShowhoek() {
       <div class="card">
         <span class="badge badge-wood" style="margin-bottom:0.5rem;">Voorraad &amp; afhalen</span>
         <h2>2. Centrale Loods Boxtel</h2>
-        <img src="images/studio/kamer-licht-rustig.jpg" alt="Studio-opstelling Licht en Rustig" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig.jpg', 'Studio-opstelling Licht & Rustig')" />
+        <img src="images/studio/kamer-licht-rustig-studio.jpg" alt="Studio-opstelling Licht en Rustig" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig-studio.jpg', 'Studio-opstelling Licht & Rustig')" />
         <ul style="margin:0 0 1rem 1.2rem; padding:0;">
           <li>Centraal in de studentendriehoek <strong>’s-Hertogenbosch – Eindhoven – Tilburg</strong> (20–25 min).</li>
           <li><strong>Gratis afhalen</strong> op donderdag &amp; zaterdag, of laten bezorgen &amp; monteren (€ 99 / € 129).</li>
@@ -1785,35 +1784,7 @@ function render() {
   }
 }
 
-function initGate() {
-  const gate = document.getElementById("password-gate");
-  const form = document.getElementById("gate-form");
-  const input = document.getElementById("gate-input");
-  const err = document.getElementById("gate-error");
-
-  if (STATE.unlocked && gate) {
-    gate.classList.add("hidden");
-  }
-
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if ((input.value || "").trim().toLowerCase() === "startklaar") {
-        STATE.unlocked = true;
-        sessionStorage.setItem("startklaar_v2_unlocked", "1");
-        gate.classList.add("hidden");
-        err.classList.remove("visible");
-      } else {
-        err.classList.add("visible");
-        input.focus();
-      }
-    });
-  }
-}
-
 document.addEventListener("DOMContentLoaded", () => {
-  initGate();
-
   const menuBtn = document.getElementById("mobile-menu-btn");
   const nav = document.getElementById("main-nav");
   menuBtn.addEventListener("click", () => setMobileMenuOpen(!nav.classList.contains("open")));

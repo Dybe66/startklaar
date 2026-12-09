@@ -72,58 +72,6 @@ p { margin-top: 0; margin-bottom: 0.9rem; }
 .small { font-size: 0.9rem; }
 .hidden { display: none !important; }
 
-/* ---------- Wachtwoordpoort ---------- */
-.gate-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--bg);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-}
-
-.gate-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  max-width: 450px;
-  width: 100%;
-  padding: 2.25rem;
-  text-align: center;
-}
-
-.gate-logo { height: 52px; margin: 0 auto 1rem; object-fit: contain; }
-.gate-title { font-size: 1.6rem; margin-bottom: 0.5rem; }
-.gate-form { text-align: left; margin-top: 1.25rem; }
-.gate-error {
-  display: none;
-  background: var(--terracotta-soft);
-  color: #8C3B1A;
-  border: 1px solid var(--terracotta-border);
-  border-radius: var(--radius-sm);
-  padding: 0.65rem 0.9rem;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-}
-.gate-error.visible { display: block; }
-.gate-hint {
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-.gate-hint code {
-  background: var(--wood);
-  padding: 0.15rem 0.45rem;
-  border-radius: 5px;
-  color: var(--primary);
-  font-weight: 700;
-}
-
 /* ---------- Top Trust Bar & Header ---------- */
 .trust-bar {
   background: var(--primary);
@@ -389,7 +337,7 @@ p { margin-top: 0; margin-bottom: 0.9rem; }
 }
 .hero-img-wrap img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: auto 4 / 3;
 }
 .img-caption {
   position: absolute;
@@ -405,7 +353,7 @@ p { margin-top: 0; margin-bottom: 0.9rem; }
 /* ---------- Package & Product Media ---------- */
 .card-img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: auto 4 / 3;
   border-radius: var(--radius-sm);
   margin-bottom: 1rem;
   border: 1px solid var(--border);
@@ -425,7 +373,7 @@ p { margin-top: 0; margin-bottom: 0.9rem; }
 
 .gallery-main {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: auto 4 / 3;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   cursor: zoom-in;
@@ -459,7 +407,6 @@ p { margin-top: 0; margin-bottom: 0.9rem; }
 }
 input[type="text"],
 input[type="email"],
-input[type="password"],
 input[type="number"],
 select {
   width: 100%;

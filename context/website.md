@@ -6,7 +6,7 @@
 
 ## Demo openen
 
-Download of kloon de repo en open [`index.html`](../index.html) in je browser. Gebruik bij het demoscherm de toegangscode van je team.
+Open de [live demo](https://dybe66.github.io/startklaar/) of open [`index.html`](../index.html) vanuit een lokale kopie van de repository.
 
 | Bestand | Waarvoor |
 | --- | --- |
