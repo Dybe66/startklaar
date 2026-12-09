@@ -15,7 +15,7 @@ const DATA = {
       items: [
         { key: "bed", label: "Bedframe", id: "BOX-081" },
         { key: "bureau", label: "Bureau", id: "BOX-104" },
-        { key: "stoel", label: "Bureaustoel", id: "BOX-118" },
+        { key: "stoel", label: "Bureaustoel", id: "BOX-121" },
         { key: "kast", label: "Kledingkast", id: "BOX-112" }
       ],
       extras: ["Nieuw verzegeld matras (90×200 cm, hygiënezegel)"]
@@ -45,13 +45,13 @@ const DATA = {
     "warm-hout": {
       id: "warm-hout",
       name: "Warm Hout",
-      roomImg: "images/kamer-warm-hout.jpg",
+      roomImg: "images/studio/kamer-warm-hout.jpg",
       desc: "Natuurlijke houttinten, warm en huiselijk."
     },
     "licht-rustig": {
       id: "licht-rustig",
       name: "Licht & Rustig",
-      roomImg: "images/kamer-licht-rustig.jpg",
+      roomImg: "images/studio/kamer-licht-rustig.jpg",
       desc: "Lichte tinten, rustig en ruimtelijk."
     }
   },
@@ -60,7 +60,8 @@ const DATA = {
     {
       id: "BOX-081",
       category: "bed",
-      name: "Grenen bedframe (90×200)",
+      categoryLabel: "Bed",
+      name: "Grenen bedframe klassiek (90×200)",
       style: "Warm Hout",
       finish: "Direct-Flip",
       price: 119,
@@ -68,12 +69,13 @@ const DATA = {
       stock: "Boxtel (1 stuk)",
       condition: "Goede staat — klein krasje aan voeteneinde",
       check: "Constructie stevig · Lattenbodem compleet · Gereinigd",
-      img: "images/bed-grenen.jpg"
+      img: "images/studio/bed-grenen.jpg"
     },
     {
       id: "BOX-082",
       category: "bed",
-      name: "Eiken bedframe (90×200)",
+      categoryLabel: "Bed",
+      name: "Eiken bedframe strak (90×200)",
       style: "Licht & Rustig",
       finish: "Renovatie-Upgrade",
       price: 149,
@@ -81,11 +83,40 @@ const DATA = {
       stock: "Boxtel (1 stuk)",
       condition: "Zeer goed — licht opgeschuurd en mat gelakt via WSD Boxtel",
       check: "Constructie stevig · Nieuwe hoekbeugels · Mat gelakt",
-      img: "images/bed-eiken.jpg"
+      img: "images/studio/bed-eiken.jpg"
+    },
+    {
+      id: "BOX-083",
+      category: "bed",
+      categoryLabel: "Bed",
+      name: "Zwart stalen bedframe modern (90×200)",
+      style: "Licht & Rustig",
+      finish: "Direct-Flip",
+      price: 109,
+      dims: "204 × 94 × 85 cm",
+      stock: "Boxtel (2 stuks)",
+      condition: "Zeer goed — strak gepoedercoat frame zonder deuken",
+      check: "Lasnaden gecontroleerd · Lattenbodem compleet · Gereinigd",
+      img: "images/studio/bed-staal-zwart.jpg"
+    },
+    {
+      id: "BOX-084",
+      category: "bed",
+      categoryLabel: "Bed",
+      name: "Vintage walnoot bedframe (90×200)",
+      style: "Warm Hout",
+      finish: "Renovatie-Upgrade",
+      price: 139,
+      dims: "206 × 95 × 82 cm",
+      stock: "Showhoek + Boxtel",
+      condition: "Zeer goed — karaktervol vintage hout, opnieuw geolied",
+      check: "Constructie stevig · Hoofdbord hersteld · Warm geolied",
+      img: "images/studio/bed-vintage-walnoot.jpg"
     },
     {
       id: "BOX-104",
       category: "bureau",
+      categoryLabel: "Bureau",
       name: "Bureau eiken met ladeblok",
       style: "Warm Hout",
       finish: "Direct-Flip",
@@ -94,38 +125,69 @@ const DATA = {
       stock: "Showhoek + Boxtel",
       condition: "Goede staat — lichte kras van 2 cm op linkerhoek",
       check: "Constructie stevig · Lades lopen soepel · Blad geolied",
-      img: "images/bureau-eiken.jpg"
+      img: "images/studio/bureau-eiken.jpg"
     },
     {
       id: "BOX-105",
       category: "bureau",
-      name: "Bureau berken (compact)",
+      categoryLabel: "Bureau",
+      name: "Bureau berken compact",
       style: "Licht & Rustig",
       finish: "Direct-Flip",
       price: 79,
       dims: "110 × 58 × 74 cm",
       stock: "Boxtel (2 stuks)",
       condition: "Zeer goed — nauwelijks zichtbare gebruikssporen",
-      check: "Poten gecontroleerd · Blad gereinigd",
-      img: "images/bureau-berken.jpg"
+      check: "Poten gecontroleerd · Lade soepel · Blad gereinigd",
+      img: "images/studio/bureau-berken.jpg"
     },
     {
-      id: "BOX-118",
-      category: "stoel",
-      name: "Bureaustoel antraciet (verstelbaar)",
-      style: "Warm Hout",
+      id: "BOX-106",
+      category: "bureau",
+      categoryLabel: "Bureau",
+      name: "Modern wit-zwart werkblad bureau",
+      style: "Licht & Rustig",
       finish: "Direct-Flip",
-      price: 69,
-      dims: "60 × 60 × 95 cm",
+      price: 75,
+      dims: "120 × 60 × 74 cm",
       stock: "Boxtel (2 stuks)",
-      condition: "Goede staat — stof gereinigd, gasveer getest",
-      check: "Gasveer getest · Wielen soepel · Bekleding stoomgereinigd",
-      img: "images/stoel-antraciet.jpg"
+      condition: "Goede staat — strak mat wit blad met stalen frame",
+      check: "Frame waterpas · Krasvrij werkblad · Gereinigd",
+      img: "images/studio/bureau-modern-wit.jpg"
+    },
+    {
+      id: "BOX-107",
+      category: "bureau",
+      categoryLabel: "Bureau",
+      name: "Vintage massief teak schrijftafel",
+      style: "Warm Hout",
+      finish: "Renovatie-Upgrade",
+      price: 109,
+      dims: "115 × 60 × 75 cm",
+      stock: "Boxtel (1 stuk)",
+      condition: "Zeer goed — jaren 70 design, geschuurd & gewaxt via WSD",
+      check: "Massief hout · 2 lades soepel · Opnieuw gewaxt",
+      img: "images/studio/bureau-vintage-hout.jpg"
+    },
+    {
+      id: "BOX-121",
+      category: "stoel",
+      categoryLabel: "Stoel",
+      name: "Retro cognac kuipstoel (houten poten)",
+      style: "Warm Hout",
+      finish: "Renovatie-Upgrade",
+      price: 85,
+      dims: "56 × 56 × 84 cm",
+      stock: "Showhoek + Boxtel",
+      condition: "Zeer goed — warme cognac bekleding, poten nagelopen",
+      check: "Stiksel intact · Eiken poten stevig · Gereinigd",
+      img: "images/studio/stoel-retro-cognac.jpg"
     },
     {
       id: "BOX-119",
       category: "stoel",
-      name: "Bureaustoel saliegroen",
+      categoryLabel: "Stoel",
+      name: "Bureaustoel saliegroen (modern)",
       style: "Licht & Rustig",
       finish: "Renovatie-Upgrade",
       price: 79,
@@ -133,12 +195,27 @@ const DATA = {
       stock: "Showhoek + Boxtel",
       condition: "Zeer goed — nieuwe wieltjes gemonteerd",
       check: "Gasveer getest · Nieuwe wielen · Bekleding gereinigd",
-      img: "images/stoel-salie.jpg"
+      img: "images/studio/stoel-salie.jpg"
+    },
+    {
+      id: "BOX-120",
+      category: "stoel",
+      categoryLabel: "Stoel",
+      name: "Moderne mesh bureaustoel zwart",
+      style: "Licht & Rustig",
+      finish: "Direct-Flip",
+      price: 65,
+      dims: "60 × 60 × 96 cm",
+      stock: "Boxtel (3 stuks)",
+      condition: "Goede staat — ademende rugleuning, gasveer getest",
+      check: "Gasveer getest · Wielen soepel · Stoomgereinigd",
+      img: "images/studio/stoel-mesh-zwart.jpg"
     },
     {
       id: "BOX-112",
       category: "kast",
-      name: "Kledingkast 2-deurs hout",
+      categoryLabel: "Kast",
+      name: "Kledingkast 2-deurs warm eiken",
       style: "Warm Hout",
       finish: "Direct-Flip",
       price: 139,
@@ -146,12 +223,13 @@ const DATA = {
       stock: "Boxtel (1 stuk)",
       condition: "Goede staat — scharnieren vernieuwd",
       check: "Deuren sluiten recht · Hangroede & 3 planken compleet",
-      img: "images/kast-hout.jpg"
+      img: "images/studio/kast-hout.jpg"
     },
     {
       id: "BOX-113",
       category: "kast",
-      name: "Kledingkast 2-deurs wit",
+      categoryLabel: "Kast",
+      name: "Kledingkast 2-deurs mat wit",
       style: "Licht & Rustig",
       finish: "Renovatie-Upgrade",
       price: 149,
@@ -159,7 +237,21 @@ const DATA = {
       stock: "Boxtel (1 stuk)",
       condition: "Zeer goed — fris geschilderd & nieuwe greepjes (WSD Boxtel)",
       check: "Nieuwe greepjes · Scharnieren gesteld · Krasvrij",
-      img: "images/kast-wit.jpg"
+      img: "images/studio/kast-wit.jpg"
+    },
+    {
+      id: "BOX-115",
+      category: "kast",
+      categoryLabel: "Kast",
+      name: "Ouderwetse massief grenen linnenkast",
+      style: "Warm Hout",
+      finish: "Renovatie-Upgrade",
+      price: 159,
+      dims: "95 × 56 × 195 cm",
+      stock: "Boxtel (1 stuk)",
+      condition: "Zeer goed — karaktervolle klassieke kast met onderlade",
+      check: "Massief grenen · Onderlade soepel · Slot & knoppen nagekeken",
+      img: "images/studio/kast-vintage-grenen.jpg"
     }
   ]
 };
@@ -177,14 +269,15 @@ const STATE = {
   aiBudget: 650,
   aiStyle: "warm-hout",
   aiRenovation: false,
-  // Losse modules tabel (pakketten)
+  // Meubelcatalogus filters (pakketten)
   search: "",
+  filterCategory: "alle",
   filterStyle: "alle",
   filterFinish: "alle",
   sortCol: "price",
   sortDir: "asc",
   page: 1,
-  pageSize: 4,
+  pageSize: 9,
   // Winkelmand (standaard 1 Pakket Basis Warm Hout voor direct testen)
   cart: [
     {
@@ -196,7 +289,7 @@ const STATE = {
       title: "Pakket Basis — Warm Hout (Direct-Flip)",
       price: 499,
       furnitureValue: 400,
-      img: "images/kamer-warm-hout.jpg"
+      img: "images/studio/kamer-warm-hout.jpg"
     }
   ],
   // 48u Reservering (STANDAARD UIT — pas aan na expliciet klikken in Winkelmand!)
@@ -205,7 +298,7 @@ const STATE = {
   samenSelection: {
     bed: "BOX-081",
     bureau: "BOX-104",
-    stoel: "BOX-118",
+    stoel: "BOX-121",
     kast: "BOX-112"
   },
   // Winkelmand bezorging & formulier
@@ -418,9 +511,9 @@ function renderHome() {
           <a href="#/showhoek" class="btn btn-secondary">Bezoek Showhoek</a>
         </div>
       </div>
-      <div class="hero-img-wrap" onclick="openLightbox('images/kamer-warm-hout.jpg', 'Pakket Basis — Stijl Warm Hout (€ 499)')">
-        <img src="images/kamer-warm-hout.jpg" alt="Ingerichte studentenkamer in stijl Warm Hout" />
-        <span class="img-caption">Echte kameropstelling · Stijl Warm Hout</span>
+      <div class="hero-img-wrap" onclick="openLightbox('images/studio/kamer-warm-hout.jpg', 'Pakket Basis — Stijl Warm Hout (€ 499)')">
+        <img src="images/studio/kamer-warm-hout.jpg" alt="Ingerichte studentenkamer in stijl Warm Hout" />
+        <span class="img-caption">Studio-opstelling · Stijl Warm Hout</span>
       </div>
     </section>
 
@@ -458,7 +551,7 @@ function renderHome() {
       </div>
       <div class="grid-2">
         <div class="card">
-          <img src="images/kamer-warm-hout.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/kamer-warm-hout.jpg', 'Pakket Basis — € 499')" />
+          <img src="images/studio/kamer-warm-hout.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout.jpg', 'Pakket Basis — € 499')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
             <h3>Pakket Basis</h3>
             <span class="price-tag">€ 499</span>
@@ -471,7 +564,7 @@ function renderHome() {
           </div>
         </div>
         <div class="card">
-          <img src="images/kamer-licht-rustig.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/kamer-licht-rustig.jpg', 'Pakket Compleet — € 699')" />
+          <img src="images/studio/kamer-licht-rustig.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig.jpg', 'Pakket Compleet — € 699')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
             <h3>Pakket Compleet</h3>
             <span class="price-tag">€ 699</span>
@@ -483,6 +576,43 @@ function renderHome() {
             <button type="button" class="btn btn-secondary" onclick="addPackageToCart('compleet', 'licht-rustig', false)">In Winkelmand</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Uitgelicht uit de meubelcatalogus</h2>
+          <p class="muted" style="margin:0;">Van modern &amp; simpel tot ouder, warm massief hout — gefotografeerd in onze vaste loods-studio in Boxtel.</p>
+        </div>
+        <a href="#/pakketten" class="btn btn-secondary btn-sm">Alle ${DATA.furniture.length} meubels bekijken →</a>
+      </div>
+      <div class="catalog-grid-4">
+        ${["BOX-083", "BOX-107", "BOX-121", "BOX-115"].map((id) => {
+          const item = getFurnitureById(id);
+          return `
+            <article class="catalog-card">
+              <div class="catalog-img-wrap" onclick="openLightbox('${item.img}', '${item.name} (${item.id}) — ${item.dims}')">
+                <img src="${item.img}" alt="${item.name}" loading="lazy" />
+              </div>
+              <div class="catalog-card-body">
+                <div class="catalog-meta-row">
+                  <span class="badge ${item.finish === "Direct-Flip" ? "badge-sage" : "badge-wood"}">${item.finish}</span>
+                  <span class="small muted">${item.style}</span>
+                </div>
+                <div class="catalog-title-row">
+                  <h3>${item.name}</h3>
+                  <span class="catalog-price">${eur(item.price)}</span>
+                </div>
+                <p class="small muted" style="margin:0;">${item.dims}</p>
+                <div class="catalog-card-actions">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="addFurnitureToCart('${item.id}')">+ Winkelmand</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openQr('${item.id}')">Details</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")}
       </div>
     </section>
 
@@ -695,12 +825,21 @@ function sortArrow(col) {
 }
 
 function renderPakketten() {
+  const categories = [
+    { key: "alle", label: "Alle meubels", count: DATA.furniture.length },
+    { key: "bed", label: "Bedden", count: DATA.furniture.filter((f) => f.category === "bed").length },
+    { key: "bureau", label: "Bureaus", count: DATA.furniture.filter((f) => f.category === "bureau").length },
+    { key: "stoel", label: "Bureaustoelen", count: DATA.furniture.filter((f) => f.category === "stoel").length },
+    { key: "kast", label: "Kasten", count: DATA.furniture.filter((f) => f.category === "kast").length }
+  ];
+
   let rows = DATA.furniture.filter((item) => {
     const q = STATE.search.trim().toLowerCase();
-    const matchQ = !q || item.name.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || item.dims.toLowerCase().includes(q);
+    const matchC = STATE.filterCategory === "alle" || item.category === STATE.filterCategory;
+    const matchQ = !q || item.name.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || item.dims.toLowerCase().includes(q) || item.condition.toLowerCase().includes(q);
     const matchS = STATE.filterStyle === "alle" || item.style === STATE.filterStyle;
     const matchF = STATE.filterFinish === "alle" || item.finish === STATE.filterFinish;
-    return matchQ && matchS && matchF;
+    return matchC && matchQ && matchS && matchF;
   });
 
   rows.sort((a, b) => {
@@ -718,16 +857,16 @@ function renderPakketten() {
 
   return `
     <div class="breadcrumb">
-      <a href="#/">Home</a> <span>›</span> <span>Pakketten &amp; Modules</span>
+      <a href="#/">Home</a> <span>›</span> <span>Pakketten &amp; Catalogus</span>
     </div>
-    <h1>Pakketten &amp; Losse Flip-modules</h1>
-    <p class="muted">Actuele voorraad uit onze centrale loods in Boxtel. Inclusief 12 maanden garantie en 20–30% terugkoopwaarde.</p>
+    <h1>Pakketten &amp; Meubelcatalogus</h1>
+    <p class="muted">Actuele voorraad uit onze centrale loods in Boxtel — van modern &amp; simpel tot ouder, warm hout. Inclusief 12 maanden garantie en 20–30% terugkoopwaarde.</p>
 
     <section class="section">
       <h2>Complete Kamerpakketten</h2>
       <div class="grid-2">
         <div class="card">
-          <img src="images/kamer-warm-hout.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/kamer-warm-hout.jpg', 'Pakket Basis — € 499')" />
+          <img src="images/studio/kamer-warm-hout.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout.jpg', 'Pakket Basis — € 499')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <h3>Pakket Basis</h3>
             <span class="price-tag">€ 499</span>
@@ -741,7 +880,7 @@ function renderPakketten() {
         </div>
 
         <div class="card">
-          <img src="images/kamer-licht-rustig.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/kamer-licht-rustig.jpg', 'Pakket Compleet — € 699')" />
+          <img src="images/studio/kamer-licht-rustig.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig.jpg', 'Pakket Compleet — € 699')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <h3>Pakket Compleet</h3>
             <span class="price-tag">€ 699</span>
@@ -757,57 +896,76 @@ function renderPakketten() {
     </section>
 
     <section class="section">
-      <h2>Losse Flip-modules op voorraad</h2>
+      <div class="section-header">
+        <div>
+          <h2>Meubelcatalogus — Loods Boxtel (${DATA.furniture.length} stuks)</h2>
+          <p class="muted" style="margin:0;">Alle meubels gefotografeerd in dezelfde Boxtel loods-studio. Klik op een foto om hem groot te bekijken.</p>
+        </div>
+        <a href="#/ai-hulp" class="btn btn-secondary btn-sm">Hulp nodig? Start AI-Hulp</a>
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="Filter op categorie">
+        ${categories.map((cat) => `
+          <button type="button" class="pill-btn ${STATE.filterCategory === cat.key ? "active" : ""}" onclick="STATE.filterCategory='${cat.key}'; STATE.page=1; render();">
+            ${cat.label} (${cat.count})
+          </button>
+        `).join("")}
+      </div>
+
       <div class="search-bar">
-        <input type="text" placeholder="Zoek op meubel, ID of maat..." value="${STATE.search}" oninput="STATE.search = this.value; STATE.page = 1; render();" />
-        <select onchange="STATE.filterStyle = this.value; STATE.page = 1; render();">
+        <input type="text" placeholder="Zoek op meubel, stijl, ID of maat..." value="${STATE.search}" oninput="STATE.search = this.value; STATE.page = 1; render();" />
+        <select aria-label="Filter op stijl" onchange="STATE.filterStyle = this.value; STATE.page = 1; render();">
           <option value="alle" ${STATE.filterStyle === "alle" ? "selected" : ""}>Alle stijlen</option>
           <option value="Warm Hout" ${STATE.filterStyle === "Warm Hout" ? "selected" : ""}>Warm Hout</option>
           <option value="Licht & Rustig" ${STATE.filterStyle === "Licht & Rustig" ? "selected" : ""}>Licht &amp; Rustig</option>
         </select>
-        <select onchange="STATE.filterFinish = this.value; STATE.page = 1; render();">
+        <select aria-label="Filter op afwerking" onchange="STATE.filterFinish = this.value; STATE.page = 1; render();">
           <option value="alle" ${STATE.filterFinish === "alle" ? "selected" : ""}>Alle afwerkingen</option>
           <option value="Direct-Flip" ${STATE.filterFinish === "Direct-Flip" ? "selected" : ""}>Direct-Flip</option>
           <option value="Renovatie-Upgrade" ${STATE.filterFinish === "Renovatie-Upgrade" ? "selected" : ""}>Renovatie-Upgrade</option>
         </select>
-        <a href="#/ai-hulp" class="btn btn-secondary btn-sm">Hulp nodig? Start AI-Hulp</a>
+        <select aria-label="Sorteer catalogus" onchange="const [c,d]=this.value.split(':'); STATE.sortCol=c; STATE.sortDir=d; STATE.page=1; render();">
+          <option value="price:asc" ${STATE.sortCol === "price" && STATE.sortDir === "asc" ? "selected" : ""}>Prijs: laag → hoog</option>
+          <option value="price:desc" ${STATE.sortCol === "price" && STATE.sortDir === "desc" ? "selected" : ""}>Prijs: hoog → laag</option>
+          <option value="name:asc" ${STATE.sortCol === "name" && STATE.sortDir === "asc" ? "selected" : ""}>Naam: A → Z</option>
+        </select>
       </div>
 
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Foto</th>
-              <th>ID</th>
-              <th class="sortable" onclick="sortTable('name')">Meubel ${sortArrow("name")}</th>
-              <th class="sortable" onclick="sortTable('style')">Stijl ${sortArrow("style")}</th>
-              <th class="sortable" onclick="sortTable('finish')">Afwerking ${sortArrow("finish")}</th>
-              <th class="sortable" onclick="sortTable('price')">Prijs ${sortArrow("price")}</th>
-              <th>Actie</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${paged.length === 0 ? `<tr><td colspan="7" class="muted" style="text-align:center;">Geen meubels gevonden voor deze filters.</td></tr>` : paged.map((item) => `
-              <tr>
-                <td><img src="${item.img}" alt="${item.name}" class="item-thumb" onclick="openLightbox('${item.img}', '${item.name} (${item.id}) — ${item.dims}')" /></td>
-                <td><code>${item.id}</code></td>
-                <td><strong>${item.name}</strong><br><span class="small muted">${item.dims} · ${item.stock}</span></td>
-                <td>${item.style}</td>
-                <td><span class="badge ${item.finish === "Direct-Flip" ? "badge-sage" : "badge-wood"}">${item.finish}</span></td>
-                <td><strong>${eur(item.price)}</strong></td>
-                <td>
-                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-primary btn-sm" onclick="addFurnitureToCart('${item.id}')">+ Winkelmand</button>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="openQr('${item.id}')">QR-paspoort</button>
-                  </div>
-                </td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      </div>
+      ${paged.length === 0 ? `
+        <div class="card" style="text-align:center; padding: 2rem;">
+          <p class="muted" style="margin-bottom:0.75rem;">Geen meubels gevonden voor deze combinatie van filters.</p>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="STATE.search=''; STATE.filterCategory='alle'; STATE.filterStyle='alle'; STATE.filterFinish='alle'; STATE.page=1; render();">Filters wissen</button>
+        </div>
+      ` : `
+        <div class="catalog-grid">
+          ${paged.map((item) => `
+            <article class="catalog-card">
+              <div class="catalog-img-wrap" onclick="openLightbox('${item.img}', '${item.name} (${item.id}) — ${item.dims}')">
+                <img src="${item.img}" alt="${item.name}" loading="lazy" />
+              </div>
+              <div class="catalog-card-body">
+                <div class="catalog-meta-row">
+                  <span class="badge ${item.finish === "Direct-Flip" ? "badge-sage" : "badge-wood"}">${item.finish}</span>
+                  <span class="small muted"><code>${item.id}</code> · ${item.style}</span>
+                </div>
+                <div class="catalog-title-row">
+                  <h3>${item.name}</h3>
+                  <span class="catalog-price">${eur(item.price)}</span>
+                </div>
+                <p class="small muted" style="margin:0;">${item.dims} · ${item.stock}</p>
+                <p class="small" style="margin:0; color:var(--text-muted);">${item.condition}</p>
+                <div class="catalog-card-actions">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="addFurnitureToCart('${item.id}')">+ Winkelmand</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openQr('${item.id}')">QR-paspoort</button>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `}
+
       <div class="pagination">
-        <span>Toon ${total === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + STATE.pageSize, total)} van ${total} items</span>
+        <span>Toon ${total === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + STATE.pageSize, total)} van ${total} meubels</span>
         <div style="display:flex; gap:0.4rem; align-items:center;">
           <button type="button" class="btn btn-secondary btn-sm" ${STATE.page <= 1 ? "disabled" : ""} onclick="STATE.page--; render();">◀ Vorige</button>
           <span>Pagina ${STATE.page} / ${totalPages}</span>
@@ -1064,7 +1222,7 @@ function renderShowhoek() {
       <div class="card">
         <span class="badge badge-sage" style="margin-bottom:0.5rem;">Zien &amp; voelen</span>
         <h2>1. Startklaar-showhoek (in lokale kringloop)</h2>
-        <img src="images/kamer-warm-hout.jpg" alt="Startklaar-showhoek voorbeeldkamer" class="card-img" onclick="openLightbox('images/kamer-warm-hout.jpg', 'Voorbeeldkamer Warm Hout in de Startklaar-showhoek')" />
+        <img src="images/studio/kamer-warm-hout.jpg" alt="Startklaar-showhoek voorbeeldkamer" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout.jpg', 'Voorbeeldkamer Warm Hout in de Startklaar-showhoek')" />
         <ul style="margin:0 0 1rem 1.2rem; padding:0;">
           <li>Bekijk voorbeeldopstellingen in <em>Warm Hout</em> en <em>Licht &amp; Rustig</em>.</li>
           <li>Test de stevigheid en lig proef op het nieuwe matras.</li>
@@ -1079,7 +1237,7 @@ function renderShowhoek() {
       <div class="card">
         <span class="badge badge-wood" style="margin-bottom:0.5rem;">Voorraad &amp; afhalen</span>
         <h2>2. Centrale Loods Boxtel</h2>
-        <img src="images/kamer-licht-rustig.jpg" alt="Loods Boxtel en afhalen" class="card-img" onclick="openLightbox('images/kamer-licht-rustig.jpg', 'Voorbeeldopstelling Licht & Rustig uit loods Boxtel')" />
+        <img src="images/studio/kamer-licht-rustig.jpg" alt="Studio-opstelling Licht en Rustig" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig.jpg', 'Studio-opstelling Licht & Rustig')" />
         <ul style="margin:0 0 1rem 1.2rem; padding:0;">
           <li>Centraal in de studentendriehoek <strong>’s-Hertogenbosch – Eindhoven – Tilburg</strong> (20–25 min).</li>
           <li><strong>Gratis afhalen</strong> op donderdag &amp; zaterdag, of laten bezorgen &amp; monteren (€ 99 / € 129).</li>
@@ -1123,7 +1281,7 @@ function renderQrPaspoort() {
     <div class="grid-2">
       <div>
         <img src="${item.img}" alt="${item.name}" class="gallery-main" onclick="openLightbox('${item.img}', '${item.name} (${item.id}) — ${item.condition}')" />
-        <p class="small muted">Echte productfoto uit loods Boxtel · Klik op de foto om details te vergroten.</p>
+        <p class="small muted">Studiobeeld van dit meubel. Klik op de foto om het beeld te vergroten.</p>
       </div>
       <div class="card">
         <div class="table-plain" style="margin-bottom:1rem;">

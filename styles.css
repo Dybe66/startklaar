@@ -2,7 +2,7 @@
    Volgens de 10 Designprincipes:
    - Kleur: warme lichte basis (#F8F7F4), rustige natuurtinten (#EDF4F0, #163A2A, #2E6F4E), warm hout (#F3EDE4), terracotta (#B2623E)
    - Typografie: schreefloos >= 16px, hoog contrast donker op licht, geen koopdruk
-   - Beeld & Materiaal: echte foto's, herkenbaar logo, hout-/karton-/textielgevoel
+   - Beeld & Materiaal: gelijke studioachtergrond, herkenbaar logo, zichtbaar hout en textiel
 */
 
 :root {
@@ -389,8 +389,7 @@ p { margin-top: 0; margin-bottom: 0.9rem; }
 }
 .hero-img-wrap img {
   width: 100%;
-  height: 320px;
-  object-fit: cover;
+  aspect-ratio: 3 / 2;
 }
 .img-caption {
   position: absolute;
@@ -406,8 +405,7 @@ p { margin-top: 0; margin-bottom: 0.9rem; }
 /* ---------- Package & Product Media ---------- */
 .card-img {
   width: 100%;
-  height: 220px;
-  object-fit: cover;
+  aspect-ratio: 3 / 2;
   border-radius: var(--radius-sm);
   margin-bottom: 1rem;
   border: 1px solid var(--border);
@@ -427,8 +425,7 @@ p { margin-top: 0; margin-bottom: 0.9rem; }
 
 .gallery-main {
   width: 100%;
-  height: 340px;
-  object-fit: cover;
+  aspect-ratio: 3 / 2;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   cursor: zoom-in;
@@ -633,6 +630,119 @@ th.sortable:hover { background: #E1EFE7; }
   border-radius: 6px;
   border: 1px solid var(--border);
   cursor: zoom-in;
+}
+
+/* ---------- Visual Furniture Catalog Grid ---------- */
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.catalog-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.1rem;
+}
+
+.catalog-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.catalog-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.catalog-img-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--wood);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.catalog-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.catalog-card:hover .catalog-img-wrap img {
+  transform: scale(1.03);
+}
+
+.catalog-card-body {
+  padding: 1rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
+}
+
+.catalog-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.catalog-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.catalog-title-row h3 {
+  font-size: 1.02rem;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.catalog-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.catalog-card-actions {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1020px) {
+  .catalog-grid, .catalog-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog-grid, .catalog-grid-4 {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Footer ---------- */
