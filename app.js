@@ -1664,93 +1664,22 @@ function buybackPhotoStatus() {
 
 /* ---------- 11. PARTNERS & B2B-TRENDDATA ---------- */
 function renderPartners() {
+  if (typeof window.renderPartnerPortal === "function") {
+    return window.renderPartnerPortal({
+      state: STATE,
+      eur,
+      showToast,
+      render
+    });
+  }
   return `
     <div class="breadcrumb">
       <a href="#/">Home</a> <span>›</span> <span>Partners &amp; B2B-trenddata</span>
     </div>
-
-    <div class="section-header">
-      <div>
-        <span class="badge badge-terracotta" style="margin-bottom:0.4rem;">Alleen voor ingelogde partners (B2B)</span>
-        <h1 style="margin:0;">Partnerportaal</h1>
-      </div>
-      <div class="pill-group">
-        <button type="button" class="pill-btn ${!STATE.partnerLoggedIn ? "active" : ""}" onclick="STATE.partnerLoggedIn=false; render();">Normale gebruiker</button>
-        <button type="button" class="pill-btn ${STATE.partnerLoggedIn ? "active" : ""}" onclick="STATE.partnerLoggedIn=true; render();">Ingelogd als partner (demo)</button>
-      </div>
+    <div class="card">
+      <h1>Partnerportaal</h1>
+      <p class="muted">Het B2B-partnerportaal kon niet worden geladen. Vernieuw de pagina.</p>
     </div>
-
-    <div class="notice">
-      <strong>Demo-toelichting:</strong> Deze pagina staat alleen in de demo zodat docent en testpanel het partnerportaal kunnen zien. Als normale gebruiker of klant is dit onderdeel verborgen en krijg je hier niets te zien.
-    </div>
-
-    ${!STATE.partnerLoggedIn ? `
-      <div class="card" style="max-width: 620px;">
-        <h2>Geen toegang als normale gebruiker</h2>
-        <p class="muted">
-          Je bekijkt de website nu als normale bezoeker. Alleen ingelogde partners (studentenhuisvesters, kringlooppartners en WSD Boxtel) krijgen de geanonimiseerde trenddata en kwartaalrapporten te zien.
-        </p>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" onclick="STATE.partnerLoggedIn=true; showToast('Ingelogd als partner (demo)'); render();">Inloggen als partner (demo openen)</button>
-          <a href="#/" class="btn btn-secondary">Terug naar Home</a>
-        </div>
-      </div>
-    ` : `
-      <div class="notice notice-sage">
-        <strong>Ingelogd als partner (Regio Brabant):</strong> Volledige kwartaaldata en geanonimiseerde CSV-exports zijn vrijgeschakeld (AVG-proof).
-      </div>
-
-      <div class="grid-3 section">
-        <div class="card">
-          <span class="small muted">Meest gekozen stijl</span>
-          <div class="kpi-num">62%</div>
-          <p class="small muted" style="margin:0;">Warm Hout vs. 38% Licht &amp; Rustig</p>
-        </div>
-        <div class="card">
-          <span class="small muted">Gem. kameroppervlakte</span>
-          <div class="kpi-num">13,8 m²</div>
-          <p class="small muted" style="margin:0;">Den Bosch · Eindhoven · Tilburg</p>
-        </div>
-        <div class="card">
-          <span class="small muted">Renovatie-Upgrade (WSD)</span>
-          <div class="kpi-num">34%</div>
-          <p class="small muted" style="margin:0;">Kiest opknapbeurt sociale werkplaats</p>
-        </div>
-      </div>
-
-      <section class="section">
-        <h2>Beschikbare kwartaalrapporten</h2>
-        <div class="table-plain">
-          <table>
-            <thead>
-              <tr>
-                <th>Rapport</th>
-                <th>Doelgroep</th>
-                <th>Inhoud (100% geanonimiseerd)</th>
-                <th>Download</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Studentenkamertrends Brabant Q3</strong></td>
-                <td>Studentenhuisvesters &amp; onderwijs</td>
-                <td>Kamerformaten, budgetbandbreedtes, verhuispieken</td>
-                <td><button type="button" class="btn btn-primary btn-sm" onclick="showToast('CSV-rapport gedownload (geanonimiseerd)')">Download CSV</button></td>
-              </tr>
-              <tr>
-                <td><strong>Circulaire Inkoop &amp; Hergebruik</strong></td>
-                <td>Kringlooppartners &amp; WSD Boxtel</td>
-                <td>Meest gevraagde meubels &amp; renovatiebehoefte</td>
-                <td><button type="button" class="btn btn-primary btn-sm" onclick="showToast('Inkoopinzicht gedownload (gratis voor partner)')">Download PDF</button></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-secondary" onclick="STATE.partnerLoggedIn=false; showToast('Uitgelogd als partner'); render();">Uitloggen (terug naar normale gebruiker)</button>
-        </div>
-      </section>
-    `}
   `;
 }
 
