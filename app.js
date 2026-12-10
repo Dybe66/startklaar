@@ -45,13 +45,11 @@ const DATA = {
     "warm-hout": {
       id: "warm-hout",
       name: "Warm Hout",
-      roomImg: "images/studio/kamer-warm-hout-studio.jpg",
       desc: "Natuurlijke houttinten, warm en huiselijk."
     },
     "licht-rustig": {
       id: "licht-rustig",
       name: "Licht & Rustig",
-      roomImg: "images/studio/kamer-licht-rustig-studio.jpg",
       desc: "Lichte tinten, rustig en ruimtelijk."
     }
   },
@@ -277,20 +275,7 @@ const STATE = {
   sortDir: "asc",
   page: 1,
   pageSize: 9,
-  // Winkelmand (standaard 1 Pakket Basis Warm Hout voor direct testen)
-  cart: [
-    {
-      uid: "pkg-basis-warm-hout",
-      type: "package",
-      pkgId: "basis",
-      styleId: "warm-hout",
-      renovation: false,
-      title: "Pakket Basis — Warm Hout (Direct-Flip)",
-      price: 499,
-      furnitureValue: 400,
-      img: "images/studio/kamer-warm-hout-studio.jpg"
-    }
-  ],
+  cart: [],
   // 48u Reservering (STANDAARD UIT — pas aan na expliciet klikken in Winkelmand!)
   reservationActive: false,
   reservationEndsAt: null,
@@ -313,10 +298,12 @@ const STATE = {
   lastOrder: null,
   // QR-paspoort
   qrId: "BOX-104",
+  showhoekCity: "",
   // Terugkoop-portaal
-  buybackOrder: "SK-2026-0042",
-  buybackPkg: "basis",
-  buybackState: "goed", // goed (30%) | licht (20%)
+  buybackStep: 1,
+  buybackOrder: "",
+  buybackPkg: "",
+  buybackState: "",
   buybackPhotos: [],
   buybackSlot: "",
   buybackSubmitted: false,
@@ -373,6 +360,10 @@ function updateCartBadge() {
   if (el) el.textContent = String(STATE.cart.length);
 }
 
+function packageRoomImage(pkgId, styleId) {
+  return `images/pakketten/${pkgId}-${styleId}.webp`;
+}
+
 function addPackageToCart(pkgId, styleId, renovation) {
   const pkg = DATA.packages[pkgId];
   const st = DATA.styles[styleId];
@@ -388,7 +379,7 @@ function addPackageToCart(pkgId, styleId, renovation) {
       title: `${pkg.name} — ${st.name} (${finishLabel})`,
       price,
       furnitureValue: pkg.furnitureValue,
-      img: st.roomImg
+      img: packageRoomImage(pkgId, styleId)
     }
   ];
   // Reservering blijft standaard uit tot de gebruiker daar expliciet op klikt in de Winkelmand
@@ -510,8 +501,8 @@ function renderHome() {
           <a href="#/showhoek" class="btn btn-secondary">Bezoek Showhoek</a>
         </div>
       </div>
-      <div class="hero-img-wrap" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Pakket Basis — Stijl Warm Hout (€ 499)')">
-        <img src="images/studio/kamer-warm-hout-studio.jpg" alt="Ingerichte studentenkamer in stijl Warm Hout" />
+      <div class="hero-img-wrap" onclick="openLightbox('images/pakketten/basis-warm-hout.webp', 'Pakket Basis — Stijl Warm Hout (€ 499)')">
+        <img src="images/pakketten/basis-warm-hout.webp" alt="Ingerichte studentenkamer in stijl Warm Hout" />
         <span class="img-caption">Studio-opstelling · Stijl Warm Hout</span>
       </div>
     </section>
@@ -544,13 +535,13 @@ function renderHome() {
       <div class="section-header">
         <div>
           <h2>Kamerpakketten uit loods Boxtel</h2>
-          <p class="muted" style="margin:0;">Direct-Flip als betaalbare standaard · Optionele Renovatie-Upgrade via WSD Boxtel.</p>
+          <p class="muted" style="margin:0;">Direct-Flip als betaalbare standaard · Optionele Renovatie-Upgrade via onze partners.</p>
         </div>
         <a href="#/pakketten" class="btn btn-secondary btn-sm">Alle pakketten &amp; losse modules →</a>
       </div>
       <div class="grid-2">
         <div class="card">
-          <img src="images/studio/kamer-warm-hout-studio.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Pakket Basis — € 499')" />
+          <img src="images/pakketten/basis-warm-hout.webp" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/pakketten/basis-warm-hout.webp', 'Pakket Basis — € 499')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
             <h3>Pakket Basis</h3>
             <span class="price-tag">€ 499</span>
@@ -563,7 +554,7 @@ function renderHome() {
           </div>
         </div>
         <div class="card">
-          <img src="images/studio/kamer-licht-rustig-studio.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig-studio.jpg', 'Pakket Compleet — € 699')" />
+          <img src="images/pakketten/compleet-licht-rustig.webp" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/pakketten/compleet-licht-rustig.webp', 'Pakket Compleet — € 699')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
             <h3>Pakket Compleet</h3>
             <span class="price-tag">€ 699</span>
@@ -706,23 +697,45 @@ function renderHome() {
 
 /* ---------- 2. AI-INRICHTINGSHULP ---------- */
 function getAiRecommendation() {
-  const recPkgId = STATE.aiBudget >= 798 && STATE.aiArea >= 13 ? "compleet" : "basis";
+  const complete = DATA.packages.compleet;
+  const completeDelivered = complete.price + (STATE.aiRenovation ? complete.renovationPrice : 0) + 99;
+  const recPkgId = STATE.aiBudget >= completeDelivered && STATE.aiArea >= 13 ? "compleet" : "basis";
   const pkg = DATA.packages[recPkgId];
   const st = DATA.styles[STATE.aiStyle];
   const pkgTotal = pkg.price + (STATE.aiRenovation ? pkg.renovationPrice : 0);
   const withDelivery = pkgTotal + 99;
-  const loopruimte = Math.max(0.8, (STATE.aiArea * 0.11)).toFixed(1);
-  return { recPkgId, pkg, st, pkgTotal, withDelivery, loopruimte };
+  return { recPkgId, pkg, st, pkgTotal, withDelivery };
+}
+
+function updateAiRoom(input, key, label) {
+  STATE[key] = Number(input.value);
+  input.labels[0].querySelector("strong").textContent = label(STATE[key]);
+  const rec = getAiRecommendation();
+  const photo = document.querySelector(".ai-room-photo img");
+  const source = packageRoomImage(rec.recPkgId, STATE.aiStyle);
+  if (photo.getAttribute("src") !== source) {
+    const title = `${rec.pkg.name} — ${rec.st.name}`;
+    photo.src = source;
+    photo.alt = title;
+    photo.parentElement.setAttribute("aria-label", `Vergroot kamerfoto: ${title}`);
+  }
+  photo.style.setProperty("--room-zoom", aiRoomZoom());
+  document.getElementById("ai-recommendation").innerHTML = renderAiRecommendation(rec);
+}
+
+function aiRoomZoom() {
+  return 1 + (24 - STATE.aiArea) * 0.012;
 }
 
 function renderAiHulp() {
   const rec = getAiRecommendation();
+  const title = `${rec.pkg.name} — ${rec.st.name}`;
   return `
     <div class="breadcrumb">
       <a href="#/">Home</a> <span>›</span> <span>AI-Inrichtingshulp</span>
     </div>
     <h1>AI-Inrichtingshulp</h1>
-    <p class="muted">Match kamermaten, stad en budget direct aan de actuele voorraad in onze centrale loods in Boxtel.</p>
+    <p class="muted">Bekijk een voorbeeldopstelling op basis van je kameroppervlakte, budget en stijl.</p>
 
     <div class="notice notice-sage">
       <strong>AVG &amp; AI-transparantie:</strong> Geen account of persoonsgegevens nodig. Exacte meubelmaten worden altijd getoond ter controle; bij foutief maatadvies geldt kosteloze omruil.
@@ -734,7 +747,7 @@ function renderAiHulp() {
 
         <div class="field-group">
           <label for="ai-area">Kameroppervlakte: <strong>${STATE.aiArea} m²</strong></label>
-          <input id="ai-area" type="range" min="9" max="24" value="${STATE.aiArea}" oninput="STATE.aiArea = Number(this.value); render();" style="width:100%; accent-color: var(--primary);" />
+          <input id="ai-area" type="range" min="9" max="24" value="${STATE.aiArea}" oninput="updateAiRoom(this, 'aiArea', value => value + ' m²');" style="width:100%; accent-color: var(--primary);" />
         </div>
 
         <div class="field-group">
@@ -748,7 +761,7 @@ function renderAiHulp() {
 
         <div class="field-group">
           <label for="ai-budget">Richtbudget (incl. bezorging): <strong>${eur(STATE.aiBudget)}</strong></label>
-          <input id="ai-budget" type="range" min="500" max="950" step="25" value="${STATE.aiBudget}" oninput="STATE.aiBudget = Number(this.value); render();" style="width:100%; accent-color: var(--primary);" />
+          <input id="ai-budget" type="range" min="500" max="950" step="25" value="${STATE.aiBudget}" oninput="updateAiRoom(this, 'aiBudget', eur);" style="width:100%; accent-color: var(--primary);" />
         </div>
 
         <div class="field-group">
@@ -768,7 +781,7 @@ function renderAiHulp() {
             </label>
             <label class="radio-card ${STATE.aiRenovation ? "selected" : ""}">
               <input type="radio" name="ai-fin" ${STATE.aiRenovation ? "checked" : ""} onchange="STATE.aiRenovation=true; render();" />
-              <span><strong>Renovatie-Upgrade (+ € 99 / € 125)</strong><br><span class="small muted">Geschuurd en gelakt via WSD Boxtel (sociale werkplaats)</span></span>
+              <span><strong>Renovatie-Upgrade (+ € 99 / € 125)</strong><br><span class="small muted">Geschuurd en gelakt via onze partners</span></span>
             </label>
           </div>
         </div>
@@ -779,29 +792,37 @@ function renderAiHulp() {
       </div>
 
       <div class="card">
-        <span class="badge badge-sage" style="margin-bottom:0.65rem;">Actuele match · Loods Boxtel</span>
-        <h2>Stap 2: Jouw AI-voorstel</h2>
-        <img src="${rec.st.roomImg}" alt="${rec.st.name}" class="card-img" onclick="openLightbox('${rec.st.roomImg}', '${rec.pkg.name} — ${rec.st.name}')" />
-        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem;">
-          <h3>${rec.pkg.name} — ${rec.st.name}</h3>
-          <span class="price-tag">${eur(rec.pkgTotal)}</span>
-        </div>
-        <p class="small muted" style="margin-bottom: 0.75rem;">
-          Incl. bezorgen &amp; monteren in ${STATE.aiCity}: <strong>${eur(rec.withDelivery)}</strong> (of gratis afhalen in Boxtel).
-        </p>
-        <div class="notice notice-sage" style="margin-bottom: 1rem;">
-          <strong>Waarom dit past:</strong>
-          <ul style="margin: 0.35rem 0 0 1.2rem; padding: 0;">
-            <li>Past ruim in <strong>${STATE.aiArea} m²</strong> met ca. ${rec.loopruimte} m vrije loopruimte.</li>
-            <li>Alle meubels zijn direct op voorraad in loods Boxtel (stijl ${rec.st.name}).</li>
-            <li>${rec.withDelivery <= STATE.aiBudget ? "Blijft inclusief bezorging binnen je budget van " + eur(STATE.aiBudget) + "." : "Binnen budget bij gratis afhalen in Boxtel (" + eur(rec.pkgTotal) + ")."}</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" onclick="addPackageToCart('${rec.recPkgId}', '${STATE.aiStyle}', ${STATE.aiRenovation})">Zet in Winkelmand (${eur(rec.pkgTotal)})</button>
-          <button type="button" class="btn btn-secondary" onclick="openProduct('${rec.recPkgId}', '${STATE.aiStyle}')">Bekijk details &amp; maten</button>
-        </div>
+        <h2>Stap 2: Jouw kamervoorstel</h2>
+        <button type="button" class="ai-room-photo" onclick="openLightbox(this.firstElementChild.src, this.firstElementChild.alt)" aria-label="Vergroot kamerfoto: ${title}">
+          <img src="${packageRoomImage(rec.recPkgId, STATE.aiStyle)}" alt="${title}" style="--room-zoom:${aiRoomZoom()}" />
+        </button>
+        <div id="ai-recommendation">${renderAiRecommendation(rec)}</div>
       </div>
+    </div>
+  `;
+}
+
+function renderAiRecommendation(rec) {
+  const title = `${rec.pkg.name} — ${rec.st.name}`;
+  const budgetNote = rec.withDelivery <= STATE.aiBudget
+    ? "Past inclusief bezorging binnen je richtbudget."
+    : rec.pkgTotal <= STATE.aiBudget
+      ? "Past binnen je richtbudget als je gratis afhaalt."
+      : "Dit pakket kost ook bij gratis afhalen meer dan je richtbudget.";
+  return `
+    <p class="small muted">Sfeerbeeld voor ${STATE.aiArea} m². Meet je kamer na met de meubelmaten.</p>
+    <div class="ai-price">
+      <h3>${title}</h3>
+      <span class="price-tag">${eur(rec.pkgTotal)}</span>
+    </div>
+    <p class="small muted">Incl. bezorgen &amp; monteren in ${STATE.aiCity}: <strong>${eur(rec.withDelivery)}</strong> (of gratis afhalen in Boxtel).</p>
+    <div class="notice notice-sage">
+      <p>${budgetNote}</p>
+      ${rec.recPkgId === "basis" ? `<p class="small">Compleet komt in beeld vanaf 13 m² en ${eur(DATA.packages.compleet.price + (STATE.aiRenovation ? DATA.packages.compleet.renovationPrice : 0) + 99)} inclusief bezorging.</p>` : ""}
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" onclick="addPackageToCart('${rec.recPkgId}', '${STATE.aiStyle}', ${STATE.aiRenovation})">Zet in Winkelmand (${eur(rec.pkgTotal)})</button>
+      <button type="button" class="btn btn-secondary" onclick="openProduct('${rec.recPkgId}', '${STATE.aiStyle}', ${STATE.aiRenovation})">Bekijk details &amp; maten</button>
     </div>
   `;
 }
@@ -865,13 +886,13 @@ function renderPakketten() {
       <h2>Complete Kamerpakketten</h2>
       <div class="grid-2">
         <div class="card">
-          <img src="images/studio/kamer-warm-hout-studio.jpg" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Pakket Basis — € 499')" />
+          <img src="images/pakketten/basis-warm-hout.webp" alt="Pakket Basis" class="card-img" onclick="openLightbox('images/pakketten/basis-warm-hout.webp', 'Pakket Basis — € 499')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <h3>Pakket Basis</h3>
             <span class="price-tag">€ 499</span>
           </div>
           <p class="muted">${DATA.packages.basis.summary}</p>
-          <p class="small"><strong>Direct-Flip:</strong> € 0 · <strong>Renovatie-Upgrade (WSD Boxtel):</strong> + € 99</p>
+          <p class="small"><strong>Direct-Flip:</strong> € 0 · <strong>Renovatie-Upgrade (via partners):</strong> + € 99</p>
           <div class="actions">
             <button type="button" class="btn btn-primary" onclick="openProduct('basis', 'warm-hout')">Bekijk &amp; stel samen</button>
             <button type="button" class="btn btn-secondary" onclick="addPackageToCart('basis', 'warm-hout', false)">In Winkelmand</button>
@@ -879,13 +900,13 @@ function renderPakketten() {
         </div>
 
         <div class="card">
-          <img src="images/studio/kamer-licht-rustig-studio.jpg" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig-studio.jpg', 'Pakket Compleet — € 699')" />
+          <img src="images/pakketten/compleet-licht-rustig.webp" alt="Pakket Compleet" class="card-img" onclick="openLightbox('images/pakketten/compleet-licht-rustig.webp', 'Pakket Compleet — € 699')" />
           <div style="display:flex; justify-content:space-between; align-items:baseline;">
             <h3>Pakket Compleet</h3>
             <span class="price-tag">€ 699</span>
           </div>
           <p class="muted">${DATA.packages.compleet.summary}</p>
-          <p class="small"><strong>Direct-Flip:</strong> € 0 · <strong>Renovatie-Upgrade (WSD Boxtel):</strong> + € 125</p>
+          <p class="small"><strong>Direct-Flip:</strong> € 0 · <strong>Renovatie-Upgrade (via partners):</strong> + € 125</p>
           <div class="actions">
             <button type="button" class="btn btn-primary" onclick="openProduct('compleet', 'licht-rustig')">Bekijk &amp; stel samen</button>
             <button type="button" class="btn btn-secondary" onclick="addPackageToCart('compleet', 'licht-rustig', false)">In Winkelmand</button>
@@ -976,10 +997,11 @@ function renderPakketten() {
 }
 
 /* ---------- 4. PRODUCTDETAIL ---------- */
-function openProduct(pkgId, styleId) {
+function openProduct(pkgId, styleId, renovation = false) {
   STATE.detailPkg = pkgId || "basis";
   STATE.detailStyle = styleId || "warm-hout";
   STATE.detailPhotoIdx = 0;
+  STATE.detailRenovation = renovation;
   navigate("/product");
 }
 
@@ -993,8 +1015,8 @@ function renderProductDetail() {
   });
 
   const gallery = [
-    { src: st.roomImg, cap: `${pkg.name} — Kameropstelling ${st.name}` },
-    ...items.slice(0, 3).map((it) => ({ src: it.img, cap: `${it.name} (${it.id}) · ${it.dims}` }))
+    { src: packageRoomImage(STATE.detailPkg, STATE.detailStyle), cap: `${pkg.name} — Kameropstelling ${st.name}` },
+    ...items.map((it) => ({ src: it.img, cap: `${it.name} (${it.id}) · ${it.dims}` }))
   ];
   const activePhoto = gallery[STATE.detailPhotoIdx] || gallery[0];
 
@@ -1026,8 +1048,8 @@ function renderProductDetail() {
         <div class="field-group">
           <label>Kies pakket</label>
           <div class="pill-group">
-            <button type="button" class="pill-btn ${STATE.detailPkg === "basis" ? "active" : ""}" onclick="STATE.detailPkg='basis'; render();">Pakket Basis (€ 499)</button>
-            <button type="button" class="pill-btn ${STATE.detailPkg === "compleet" ? "active" : ""}" onclick="STATE.detailPkg='compleet'; render();">Pakket Compleet (€ 699)</button>
+            <button type="button" class="pill-btn ${STATE.detailPkg === "basis" ? "active" : ""}" onclick="STATE.detailPkg='basis'; STATE.detailPhotoIdx=0; render();">Pakket Basis (€ 499)</button>
+            <button type="button" class="pill-btn ${STATE.detailPkg === "compleet" ? "active" : ""}" onclick="STATE.detailPkg='compleet'; STATE.detailPhotoIdx=0; render();">Pakket Compleet (€ 699)</button>
           </div>
         </div>
 
@@ -1048,7 +1070,7 @@ function renderProductDetail() {
             </label>
             <label class="radio-card ${STATE.detailRenovation ? "selected" : ""}">
               <input type="radio" name="det-fin" ${STATE.detailRenovation ? "checked" : ""} onchange="STATE.detailRenovation=true; render();" />
-              <span><strong>Renovatie-Upgrade (+ ${eur(pkg.renovationPrice)})</strong> — geschuurd &amp; gelakt via WSD Boxtel</span>
+              <span><strong>Renovatie-Upgrade (+ ${eur(pkg.renovationPrice)})</strong> — geschuurd &amp; gelakt via onze partners</span>
             </label>
           </div>
         </div>
@@ -1196,7 +1218,7 @@ function renderSamenKiezen() {
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
         <div>
-          <h3 style="margin-bottom:0.25rem;">Live totaalprijs Winkelmand (excl. bezorging): ${eur(subtotal)}</h3>
+          <h3 style="margin-bottom:0.25rem;">Totaalprijs Winkelmand (excl. bezorging): ${eur(subtotal)}</h3>
           <p class="small muted" style="margin:0;">Verwachte terugkoopwaarde na 2–4 jaar (20–30% in geld): <strong>${eur(minBuyback)} – ${eur(maxBuyback)}</strong>.</p>
         </div>
         <div class="actions" style="margin:0;">
@@ -1209,25 +1231,41 @@ function renderSamenKiezen() {
 }
 
 /* ---------- 6. SHOWHOEK & LOODS BOXTEL ---------- */
+const SHOWHOEK_PARTNERS = [
+  { city: "’s-Hertogenbosch", name: "Kringloop De Stadskamer", style: "Warm Hout", package: "Basis" },
+  { city: "Eindhoven", name: "Kringloop De Tweede Thuis", style: "Licht & Rustig", package: "Compleet" },
+  { city: "Tilburg", name: "Kringloop De Ronde Kast", style: "Warm Hout", package: "Compleet" }
+];
+
+function renderShowhoekPartners() {
+  return SHOWHOEK_PARTNERS.filter(({ city }) => !STATE.showhoekCity || city === STATE.showhoekCity)
+    .map(({ city, name, style, package: pkg }) => `
+      <li><strong>${name}</strong><br>
+        <span class="muted">${city} · Pakket ${pkg} · ${style}</span>
+      </li>
+    `).join("");
+}
+
 function renderShowhoek() {
   return `
     <div class="breadcrumb">
       <a href="#/">Home</a> <span>›</span> <span>Showhoek &amp; Loods Boxtel</span>
     </div>
     <h1>Fysiek zien &amp; voelen — Showhoek &amp; Loods Boxtel</h1>
-    <p class="muted">Grote woonaankopen wil je eerst echt zien en voelen. Daarom combineren we onze centrale loods in Boxtel met een toegankelijke Startklaar-showhoek.</p>
+    <p class="muted">Grote woonaankopen wil je eerst echt zien en voelen. Daarom combineren we onze centrale loods in Boxtel met voorbeeldshowhoeken bij kringloopwinkels in de regio.</p>
 
     <div class="grid-2 section">
       <div class="card">
-        <span class="badge badge-sage" style="margin-bottom:0.5rem;">Zien &amp; voelen</span>
-        <h2>1. Startklaar-showhoek (in lokale kringloop)</h2>
-        <img src="images/studio/kamer-warm-hout-studio.jpg" alt="Startklaar-showhoek voorbeeldkamer" class="card-img" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Voorbeeldkamer Warm Hout in de Startklaar-showhoek')" />
-        <ul style="margin:0 0 1rem 1.2rem; padding:0;">
-          <li>Bekijk voorbeeldopstellingen in <em>Warm Hout</em> en <em>Licht &amp; Rustig</em>.</li>
-          <li>Test de stevigheid en lig proef op het nieuwe matras.</li>
-          <li>Scan de QR-code op elk meubel voor exacte maten, gebruikssporen en voorraad in Boxtel.</li>
-        </ul>
-        <p class="small muted"><strong>Openingstijden:</strong> Di t/m Za 10:00 – 17:00 · Vrij binnenlopen</p>
+        <h2>Vind een Startklaar-showhoek</h2>
+        <p class="muted">Voorbeeldlocaties bij fictieve kringloopwinkels.</p>
+        <div class="field-group">
+          <label for="showhoek-city">Kies een stad</label>
+          <select id="showhoek-city" onchange="STATE.showhoekCity=this.value; document.getElementById('showhoek-results').innerHTML=renderShowhoekPartners();">
+            <option value="">Alle steden</option>
+            ${SHOWHOEK_PARTNERS.map(({ city }) => `<option ${STATE.showhoekCity === city ? "selected" : ""}>${city}</option>`).join("")}
+          </select>
+        </div>
+        <ul class="showhoek-results" id="showhoek-results" aria-live="polite">${renderShowhoekPartners()}</ul>
         <div class="actions">
           <button type="button" class="btn btn-primary" onclick="openQr('BOX-104')">Demo: Open QR-Productpaspoort</button>
         </div>
@@ -1236,11 +1274,11 @@ function renderShowhoek() {
       <div class="card">
         <span class="badge badge-wood" style="margin-bottom:0.5rem;">Voorraad &amp; afhalen</span>
         <h2>2. Centrale Loods Boxtel</h2>
-        <img src="images/studio/kamer-licht-rustig-studio.jpg" alt="Studio-opstelling Licht en Rustig" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig-studio.jpg', 'Studio-opstelling Licht & Rustig')" />
+        <img src="images/pakketten/compleet-licht-rustig.webp" alt="Studio-opstelling Licht en Rustig" class="card-img" onclick="openLightbox('images/pakketten/compleet-licht-rustig.webp', 'Studio-opstelling Licht & Rustig')" />
         <ul style="margin:0 0 1rem 1.2rem; padding:0;">
           <li>Centraal in de studentendriehoek <strong>’s-Hertogenbosch – Eindhoven – Tilburg</strong> (20–25 min).</li>
           <li><strong>Gratis afhalen</strong> op donderdag &amp; zaterdag, of laten bezorgen &amp; monteren (€ 99 / € 129).</li>
-          <li>Renovatie-Upgrades worden uitgevoerd i.s.m. sociale werkplaats <strong>WSD Boxtel</strong>.</li>
+          <li>Renovatie-Upgrades worden uitgevoerd in samenwerking met <strong>onze partners</strong>.</li>
         </ul>
         <p class="small muted"><strong>Retour:</strong> Binnen 14 dagen gratis terugbrengen in Boxtel of ophalen voor € 49.</p>
         <div class="actions">
@@ -1551,19 +1589,37 @@ function renderBevestigd() {
 }
 
 /* ---------- 10. TERUGKOOP-PORTAAL ---------- */
-function renderTerugkoop() {
-  const pkg = DATA.packages[STATE.buybackPkg];
-  const pct = STATE.buybackState === "goed" ? 0.3 : 0.2;
-  const payout = Math.round(pkg.furnitureValue * pct);
-  const orderNumber = STATE.buybackOrder.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-  const pickupPreferences = ["Donderdag (09:00–13:00)", "Zaterdag (13:00–17:00)"];
+const BUYBACK_PICKUP = ["Donderdag (09:00–13:00)", "Zaterdag (13:00–17:00)"];
 
+function showBuybackStep(step) {
+  STATE.buybackStep = step;
+  STATE.buybackSubmitted = false;
+  render();
+  document.getElementById("bb-heading").focus();
+}
+
+function nextBuybackStep(form) {
+  if (STATE.buybackStep === 1) {
+    const input = form.elements["bb-order"];
+    if (!input.value.trim()) {
+      input.setCustomValidity("Vul je ordernummer in.");
+      input.reportValidity();
+      return;
+    }
+    STATE.buybackOrder = input.value.trim();
+  }
+  showBuybackStep(STATE.buybackStep + 1);
+}
+
+function renderTerugkoop() {
+  const step = STATE.buybackStep;
+  const titles = ["Bestelling", "Staat en foto’s", "Schatting en aanvraag"];
   return `
     <div class="breadcrumb">
       <a href="#/">Home</a> <span>›</span> <span>Terugkoop-portaal</span>
     </div>
     <h1>Circulair Terugkoop-portaal</h1>
-    <p class="muted">Na 2–4 jaar krijg je 20% tot 30% van de meubelwaarde terug.</p>
+    <p class="muted">Bereken je geschatte terugkoopbedrag en bekijk je aanvraag.</p>
 
     <details class="notice notice-sage disclosure">
       <summary>Voorwaarden</summary>
@@ -1574,84 +1630,92 @@ function renderTerugkoop() {
       </ul>
     </details>
 
-    <div class="grid-2">
-      <div class="card">
-        <h2>1. 1-Klik Terugkoopcalculator &amp; Foto-check</h2>
-        <div class="field-group">
-          <label for="bb-order">Ordernummer</label>
-          <input id="bb-order" type="text" value="${orderNumber}" oninput="STATE.buybackOrder=this.value" />
-        </div>
-        <div class="field-group">
-          <label>Oorspronkelijk pakket</label>
-          <div class="pill-group">
-            <button type="button" class="pill-btn ${STATE.buybackPkg === "basis" ? "active" : ""}" onclick="STATE.buybackPkg='basis'; render();">Pakket Basis (€ 499)</button>
-            <button type="button" class="pill-btn ${STATE.buybackPkg === "compleet" ? "active" : ""}" onclick="STATE.buybackPkg='compleet'; render();">Pakket Compleet (€ 699)</button>
+    <section class="card buyback-card" aria-labelledby="bb-heading">
+      <p class="small muted">Stap ${step} van ${titles.length}</p>
+      <h2 id="bb-heading" tabindex="-1">${titles[step - 1]}</h2>
+      ${step < 3 ? `
+        <form onsubmit="event.preventDefault(); nextBuybackStep(this);">
+          ${step === 1 ? renderBuybackOrder() : renderBuybackCondition()}
+          <div class="actions">
+            ${step === 2 ? '<button type="button" class="btn btn-secondary" onclick="showBuybackStep(1);">Terug</button>' : ""}
+            <button type="submit" class="btn btn-primary">${step === 1 ? "Verder" : "Bekijk je schatting"}</button>
           </div>
-        </div>
-        <div class="field-group">
-          <label>Staat van de meubels</label>
-          <div class="radio-stack">
-            <label class="radio-card ${STATE.buybackState === "goed" ? "selected" : ""}">
-              <input type="radio" name="bb-st" ${STATE.buybackState === "goed" ? "checked" : ""} onchange="STATE.buybackState='goed'; render();" />
-              <span><strong>Goede staat — 30%</strong></span>
-            </label>
-            <label class="radio-card ${STATE.buybackState === "licht" ? "selected" : ""}">
-              <input type="radio" name="bb-st" ${STATE.buybackState === "licht" ? "checked" : ""} onchange="STATE.buybackState='licht'; render();" />
-              <span><strong>Lichte gebruikssporen — 20%</strong></span>
-            </label>
-          </div>
-        </div>
-        <div class="field-group">
-          <strong>Vooraf foto-check</strong>
-          <ul id="bb-photo-guide" class="bullet-list photo-instructions">
-            <li>De voorkant van elk meubel, volledig in beeld.</li>
-            <li>De linker- en rechterzijkant van elk meubel.</li>
-            <li>Close-ups van krassen, vlekken of andere schade, als die er zijn.</li>
-          </ul>
-          <input id="bb-photos" type="file" accept="image/*" multiple hidden onchange="STATE.buybackPhotos = Array.from(this.files); document.getElementById('bb-photo-status').textContent = buybackPhotoStatus();" />
-          <button type="button" class="btn btn-secondary btn-block" aria-describedby="bb-photo-guide" onclick="document.getElementById('bb-photos').click();">Upload foto’s</button>
-          <p id="bb-photo-status" class="small muted" role="status">${buybackPhotoStatus()}</p>
-        </div>
-        <div class="field-group">
-          <label for="bb-slot">Voorkeur voor ophalen (optioneel)</label>
-          <select id="bb-slot" aria-describedby="bb-slot-help" onchange="STATE.buybackSlot=this.value">
-            <option value="">Geen voorkeur</option>
-            ${pickupPreferences.map((slot) => `<option ${STATE.buybackSlot === slot ? "selected" : ""}>${slot}</option>`).join("")}
-          </select>
-          <p id="bb-slot-help" class="small muted">We bevestigen het ophaalmoment pas als je aanvraag is goedgekeurd.</p>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn-primary" onclick="STATE.buybackSubmitted=true; showToast('Voorbeeld van je aanvraag staat klaar.'); render();">Terugkoop aanvragen</button>
-        </div>
+        </form>
+      ` : renderBuybackEstimate()}
+    </section>
+  `;
+}
+
+function renderBuybackOrder() {
+  const orderNumber = STATE.buybackOrder.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  return `
+    <div class="field-group">
+      <label for="bb-order">Ordernummer</label>
+      <input id="bb-order" name="bb-order" type="text" value="${orderNumber}" placeholder="Bijv. SK-2026-0042" required oninput="this.setCustomValidity(''); STATE.buybackOrder=this.value;" />
+    </div>
+    <div class="field-group">
+      <label for="bb-package">Oorspronkelijk pakket</label>
+      <select id="bb-package" required onchange="STATE.buybackPkg=this.value;">
+        <option value="">Kies je pakket</option>
+        ${Object.values(DATA.packages).map((pkg) => `<option value="${pkg.id}" ${STATE.buybackPkg === pkg.id ? "selected" : ""}>${pkg.name}</option>`).join("")}
+      </select>
+    </div>
+  `;
+}
+
+function renderBuybackCondition() {
+  return `
+    <div class="field-group">
+      <label for="bb-condition">Staat van de meubels</label>
+      <select id="bb-condition" required onchange="STATE.buybackState=this.value;">
+        <option value="">Kies de staat van de meubels</option>
+        <option value="goed" ${STATE.buybackState === "goed" ? "selected" : ""}>Goede staat — 30%</option>
+        <option value="licht" ${STATE.buybackState === "licht" ? "selected" : ""}>Lichte gebruikssporen — 20%</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <strong>Foto’s van de meubels (optioneel voor deze demo)</strong>
+      <ul id="bb-photo-guide" class="bullet-list photo-instructions">
+        <li>De voorkant van elk meubel, volledig in beeld.</li>
+        <li>De linker- en rechterzijkant van elk meubel.</li>
+        <li>Close-ups van krassen, vlekken of andere schade, als die er zijn.</li>
+      </ul>
+      <input id="bb-photos" type="file" accept="image/*" multiple hidden onchange="STATE.buybackPhotos = Array.from(this.files); document.getElementById('bb-photo-status').textContent = buybackPhotoStatus();" />
+      <button type="button" class="btn btn-secondary btn-block" aria-describedby="bb-photo-guide" onclick="document.getElementById('bb-photos').click();">Kies foto’s</button>
+      <p id="bb-photo-status" class="small muted" role="status">${buybackPhotoStatus()}</p>
+    </div>
+    <div class="field-group">
+      <label for="bb-slot">Voorkeur voor ophalen (optioneel)</label>
+      <select id="bb-slot" aria-describedby="bb-slot-help" onchange="STATE.buybackSlot=this.value">
+        <option value="">Geen voorkeur</option>
+        ${BUYBACK_PICKUP.map((slot) => `<option ${STATE.buybackSlot === slot ? "selected" : ""}>${slot}</option>`).join("")}
+      </select>
+      <p id="bb-slot-help" class="small muted">We bevestigen het ophaalmoment pas als je aanvraag is goedgekeurd.</p>
+    </div>
+  `;
+}
+
+function renderBuybackEstimate() {
+  const pkg = DATA.packages[STATE.buybackPkg];
+  const pct = STATE.buybackState === "goed" ? 30 : 20;
+  const payout = Math.round(pkg.furnitureValue * pct / 100);
+  return `
+    <div class="notice notice-sage">
+      <span class="small muted">Geschatte uitbetaling</span>
+      <div class="kpi-num">${eur(payout)}</div>
+      <span class="small">${pct}% van ${eur(pkg.furnitureValue)} meubelwaarde · ${pkg.name}</span>
+    </div>
+    <p>Bij een echte aanvraag volgt de uitbetaling na beoordeling en ophalen van de meubels.</p>
+    ${STATE.buybackSubmitted ? `
+      <div class="notice" role="status">
+        <strong>Je voorbeeldaanvraag staat klaar.</strong><br>
+        ${STATE.buybackSlot ? `Je voorkeur voor ophalen is <strong>${STATE.buybackSlot}</strong>.<br>` : ""}
+        De aanvraag blijft in deze demo op je apparaat.
       </div>
-
-      <div class="card">
-        <h2>2. Verwachte uitbetaling</h2>
-        <div class="notice notice-sage" style="text-align:center; padding: 1.5rem;">
-          <span class="small muted">Geschatte uitbetaling op je bankrekening</span>
-          <div class="kpi-num">${eur(payout)}</div>
-          <span class="small">(${Math.round(pct * 100)}% van ${eur(pkg.furnitureValue)} meubelwaarde)</span>
-        </div>
-
-        ${STATE.buybackSubmitted ? `
-          <div class="notice">
-            <strong>Voorbeeld van je terugkoopaanvraag (${orderNumber})</strong><br>
-            ${pickupPreferences.includes(STATE.buybackSlot) ? `Je voorkeur is <strong>${STATE.buybackSlot}</strong>.<br>` : ""}
-            We beoordelen eerst je aanvraag en bevestigen daarna het ophaalmoment.
-          </div>
-        ` : ""}
-
-        <h3>Zo werkt de circulaire lus</h3>
-        <ol style="margin:0 0 1rem 1.2rem; padding:0; color:var(--text-muted);">
-          <li>Vraag terugkoop aan met foto’s van je meubels.</li>
-          <li>Na goedkeuring plannen we een gratis ophaalrit.</li>
-          <li>Je ontvangt 20% tot 30% van de meubelwaarde op je bankrekening.</li>
-          <li>De meubels gaan terug naar loods Boxtel (of WSD Boxtel) voor een volgende student.</li>
-        </ol>
-        <div class="actions">
-          <a href="#/showhoek" class="btn btn-secondary btn-sm">Over onze loods in Boxtel</a>
-        </div>
-      </div>
+    ` : ""}
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" onclick="showBuybackStep(2);">Terug</button>
+      ${STATE.buybackSubmitted ? "" : `<button type="button" class="btn btn-primary" onclick="STATE.buybackSubmitted=true; render(); document.getElementById('bb-heading').focus();">Maak voorbeeldaanvraag</button>`}
     </div>
   `;
 }
