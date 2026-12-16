@@ -1945,3 +1945,43 @@ th.sortable:hover { background: #E1EFE7; }
 }
 
 .cookie-preferences button { min-height: 44px; margin-top: 0.55rem; }
+
+/* V2: compacte navigatie en winkelmand */
+.cart-short { display:none; }
+.header-inner { padding-inline:1rem; gap:.6rem; }
+.main-nav a { padding-inline:.52rem; }
+.grid-checkout > *, .hero > * { min-width:0; }
+@media (max-width: 1050px) {
+  .mobile-menu-btn { display:inline-flex; }
+  .header-inner { flex-wrap:wrap; padding-block:.6rem; }
+  .main-nav { display:none; width:100%; order:3; max-height:65dvh; overflow:auto; }
+  .main-nav.open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .main-nav a { padding:.65rem; }
+}
+@media (max-width: 600px) {
+  .trust-inner { justify-content:center; font-size:.8rem; gap:.6rem; }
+  .trust-inner span:nth-child(2), .trust-inner span:nth-child(3), .cart-label { display:none; }
+  .cart-short { display:inline; }
+  .cart-btn, .mobile-menu-btn { padding:.55rem .65rem; font-size:.9rem; }
+  .hero { padding:1.15rem; gap:1.1rem; margin-bottom:1.5rem; }
+  .hero .actions, .search-bar { display:grid; grid-template-columns:minmax(0,1fr); }
+  .search-bar input, .search-bar select { max-width:none; width:100%; }
+  .grid-checkout .table-plain tr { display:grid; grid-template-columns:auto 1fr; align-items:center; padding:.4rem; }
+  .grid-checkout .table-plain td { padding:.4rem; width:auto !important; border:0; overflow-wrap:anywhere; }
+  .grid-checkout .table-plain td:last-child { text-align:right; }
+  .toast { inset-inline:1rem; }
+}
+@media (max-width: 365px) {
+  .header-inner { padding-inline:.5rem; gap:.25rem; }
+  .brand img { height:30px; }
+  .trust-inner { font-size:.73rem; padding-inline:.25rem; }
+}
+.table-plain { overflow-x:auto; }
+.table-tip { display:none; }
+.package-story { margin-bottom:1.25rem; color:var(--primary); }
+.package-story summary { cursor:pointer; font-weight:600; }
+.package-story p { margin:.6rem 0 0; }
+@media (max-width: 600px) {
+  .table-tip { display:block; margin-bottom:.45rem; }
+  .table-plain[tabindex] table { min-width:36rem; }
+}
