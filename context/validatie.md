@@ -22,7 +22,7 @@ Gebruik in de testresultatenmatrix **datum, taak, anonieme duo-code, waarneming,
 | --- | --- |
 | Diamant 1 | Lokaal onderzoek, codeerschema met verwerkte feedback en presentatie aanwezig. Controleer cijferclaims, bronnummering en nieuwe HKW-vraag in dossier en presentaties. |
 | Werkdossier | Lokaal staat een versie met BC4 in hoofdstuk 4. Controleer in de teamversie welke aanpassingen al zijn overgenomen. Neem het ecosysteem, de klantreis en prototypescreenshots op in H4/H5. |
-| Website | Versie 1.1 staat op GitHub en is eerder op ChatGPT Sites geplaatst. Doelgroepvalidatie en v2 staan volgens de projectcontext nog open. |
+| Website | Versie 1.1 staat op GitHub en is eerder op ChatGPT Sites geplaatst. V2 is lokaal gestart met de cookiemelding. Doelgroepvalidatie staat nog open. |
 | Businesscase | Twee lokale Excel-scenario’s en een onderbouwing zijn uitgewerkt. Praktijkoffertes en prijsvalidatie staan open. |
 | Recht | Huisstijlversie staat lokaal. Verwerk de open punten bij lesopdracht 2. |
 | Inleveren | Gebruik de actuele opdracht in Brightspace voor de datum en vereisten. De actuele Teams-inhoud en inleverstatus zijn bij deze GitHub-update niet live gecontroleerd. |

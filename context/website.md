@@ -2,18 +2,20 @@
 
 [Terug naar de projectcontext](README.md)
 
-**Stand op 8 december 2026.** De repo bevat versie 1.1 van de Startklaar-webshop. De website laat zien hoe een ouder en kind zich oriënteren, meubels en pakketten vergelijken, samen kiezen en een bestelling doorlopen. De demo bevat ook een meubelpaspoort bij de showhoek, een terugkooppagina en een partnerpagina (Designteam C3, 2026h).
+**Stand op 16 december 2026.** [v1](../v1/index.html) bewaart de webshop van commit `648f2b6` als terugblik. Werk verder in [v2](../v2/index.html) met de nieuwe cookiemelding. De website laat zien hoe een ouder en kind zich oriënteren, meubels en pakketten vergelijken, samen kiezen en een bestelling doorlopen. De demo bevat ook een meubelpaspoort bij de showhoek, een terugkooppagina en een partnerpagina (Designteam C3, 2026h).
 
 ## Demo openen
 
-Open de [live demo](https://dybe66.github.io/startklaar/) of open [`index.html`](../index.html) vanuit een lokale kopie van de repository.
+Open de [live demo](https://dybe66.github.io/startklaar/) of open [`index.html`](../v2/index.html) vanuit een lokale kopie van de repository.
 
 | Bestand | Waarvoor |
 | --- | --- |
-| [`index.html`](../index.html) | Startbestand van de website. |
-| [`app.js`](../app.js) | Pagina-inhoud, voorbeeldproducten en interacties, zoals vergelijken en samen kiezen. |
-| [`styles.css`](../styles.css) | Opmaak voor mobiel en desktop. |
-| [`images/`](../images) en [`logo.png`](../logo.png) | Kamerfoto’s, meubelbeelden en logo. |
+| [`index.html`](../v2/index.html) | Startbestand van de website. |
+| [`app.js`](../v2/app.js) | Pagina-inhoud, voorbeeldproducten en interacties, zoals vergelijken en samen kiezen. |
+| [`styles.css`](../v2/styles.css) | Opmaak voor mobiel en desktop. |
+| [`images/`](../v2/images) en [`logo.png`](../v2/logo.png) | Kamerfoto’s, meubelbeelden en logo. |
+| [`cookie-consent.js`](../v2/cookie-consent.js) | Bewaart alleen de demokeuze voor statistieken en advertenties. |
+| [`partner-portal.js`](../v2/partner-portal.js) | Partnerportaal met voorbeeldgegevens. |
 
 ## Wat werkt in deze versie?
 
@@ -21,7 +23,7 @@ Open de [live demo](https://dybe66.github.io/startklaar/) of open [`index.html`]
 | --- | --- |
 | AI-inrichtingshulp, meubelkeuze en Samen kiezen | Demo met vooraf ingestelde opties en voorbeeldgegevens. |
 | Bestellen, bezorgopties en terugkoop | De schermen tonen de stappen in het klantproces. |
-| Geplande koppelingen | Voorraad, CRM, orders en betalingen staan in het ecosysteemontwerp. Versie 1.1 draait volledig in de browser (Designteam C3, 2026h, 2026c). |
+| Geplande koppelingen | Voorraad, CRM, orders en betalingen staan in het ecosysteemontwerp. De demo draait volledig in de browser (Designteam C3, 2026h, 2026c). |
 
 ## Opbouw en ontwerpregels
 

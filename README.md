@@ -7,7 +7,12 @@ Startklaar is een schoolproject voor P2 Digital Commerce. Het team ontwerpt een 
 - [Projectcontext](context/README.md) voor de doelgroep, het aanbod en afspraken over bijdragen.
 - [Websiteprototype](context/website.md) voor de demo, de bronbestanden en de open testpunten.
 
-Open [`index.html`](index.html) vanuit een lokale kopie van deze repo in je browser om de demo te bekijken.
+## Prototypeversies
+
+- [v1](v1/index.html) is het archief van commit `648f2b6`, vóór de cookiemelding. Laat deze map ongewijzigd.
+- [v2](v2/index.html) is de werkversie met de cookiemelding. Maak alle nieuwe wijzigingen in `v2/`, ook voor afbeeldingen.
+
+Open lokaal het bestand `index.html` in de gewenste map. De hoofdpagina stuurt bezoekers door naar v2 en behoudt de gekozen subpagina.
 
 ## Meewerken
 

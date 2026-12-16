@@ -13,7 +13,7 @@ Startklaar is een regionaal woonconcept voor werkende ouders van 45–60 jaar di
 | Aanbod | De Lean-businesscase rekent met € 499 voor Basis en € 699 voor Compleet. De demo toont nog € 599 en € 799 (Designteam C3, 2026f, 2026h). |
 | Klantreis | Online oriënteren, samen kiezen, meubels in de showhoek bekijken en daarna afhalen in Boxtel of bezorging met montage kiezen (Designteam C3, 2026b). |
 | Terugkoop | Het concept voorziet in terugkoop van meubels na 2–4 jaar voor 20–30% van de aankoopprijs, afhankelijk van de staat (Designteam C3, 2026b). |
-| Website | [Prototype v1.1 en open testpunten](website.md). |
+| Website | [Archief v1, werkversie v2 en open testpunten](website.md). |
 | Systemen | CRM, product- en voorraadbeheer, orders, betalingen en API-koppelingen zijn voorgesteld. De website is een statische demo (Designteam C3, 2026h, 2026c). |
 
 P2 bestaat uit Diamant 1 (klantprobleem en ontwerpprincipes) en Diamant 2 (ecosysteem, gewenste klantreis, prototype en businesscase). Het prototype laat zien hoe online en fysieke kanalen samenwerken. De businesscase werkt de waarde voor klant, bedrijf en samenleving uit (Designteam C3, 2026b, 2026f).
@@ -35,7 +35,7 @@ Voorbeeld van een korte bijdrage aan het juiste onderwerp:
 | --- | --- |
 | [Onderzoek en positionering](onderzoek.md) | Doelgroep, bevindingen, concurrenten, Context Canvas en BC4. |
 | [Ecosysteem en klantreis](ecosysteem.md) | Pakketten, kanalen, voorraad, logistiek, terugkoop, CRM en API’s. |
-| [Websiteprototype](website.md) | Demo openen, opbouw, ontwerpprincipes en wat in versie 1.1 wordt gesimuleerd. |
+| [Websiteprototype](website.md) | Demo openen, opbouw, ontwerpprincipes en wat in v2 wordt gesimuleerd. |
 | [Businesscase](businesscase.md) | Pakketprijzen, twee scenario’s, aannames en nog op te vragen offertes. |
 | [Recht en klantafspraken](recht.md) | Conceptbeleid en punten voor de juridische controle. |
 | [Testplan en werkstand](validatie.md) | Testtaken, voortgang, versieverschillen en werk voor het dossier. |
