@@ -363,7 +363,7 @@
       monthlyValue: 0,
       valueLabel: "Gratis (sociaal partner)",
       lastContact: "Gisteren",
-      nextAction: "Capaciteit renovatie-upgrades Q1 vastleggen",
+      nextAction: "Capaciteit renovaties Q1 vastleggen",
       hasActionThisWeek: true,
       contact: {
         person: "T. Peeters (fictief)",
@@ -375,7 +375,7 @@
         { date: "09 dec 2026", file: "wsd-renovatieplanning-dec.csv" }
       ],
       timeline: [
-        { date: "09 dec 2026", tag: "Werkplaats", text: "34% van bestellingen kiest renovatie-upgrade; doorlooptijd blijft 3 werkdagen." }
+        { date: "09 dec 2026", tag: "Werkplaats", text: "34% van bestellingen kiest renovatie; doorlooptijd blijft 3 werkdagen." }
       ]
     },
     {
@@ -590,20 +590,20 @@
     });
 
     const thinkShow = Math.round(totalReq * 0.67);
-    const think48 = Math.round(totalReq * 0.54);
+    const think24 = Math.round(totalReq * 0.54);
     const careCount = Math.round(totalOrders * (buybackPct / 100));
 
     const funnel = [
       { stage: "SEE", label: "AI-Hulp gestart", count: totalReq, pct: 100 },
       { stage: "THINK", label: "Showhoek / QR-Paspoort", count: thinkShow, pct: 67 },
-      { stage: "THINK", label: "48u Samen kiezen", count: think48, pct: 81 },
-      { stage: "DO", label: "Bestelling afgerond", count: totalOrders, pct: Math.round((totalOrders / Math.max(1, think48)) * 100) },
+      { stage: "THINK", label: "24 uur Samen kiezen", count: think24, pct: 81 },
+      { stage: "DO", label: "Bestelling afgerond", count: totalOrders, pct: Math.round((totalOrders / Math.max(1, think24)) * 100) },
       { stage: "CARE", label: "Nazorg & Terugkoop", count: careCount, pct: buybackPct }
     ];
 
     const customerPhases = [
       { label: "AI-Hulp", count: totalReq, desc: "Kamerprofiel zonder persoonsgegevens" },
-      { label: "48u-reservering", count: think48, desc: "Ouder & student kiezen samen" },
+      { label: "Reservering van 24 uur", count: think24, desc: "Ouder & student kiezen samen" },
       { label: "Levering gepland", count: Math.round(totalOrders * 0.24), desc: "Ingepland vanuit loods Boxtel" },
       { label: "7-dagen nazorg", count: Math.round(totalOrders * 0.61), desc: "Check-in op maat & montage" },
       { label: "Terugkoop aangemeld", count: Math.round(totalOrders * 0.19), desc: "20–30% retourwaarde aangevraagd" }
@@ -631,7 +631,7 @@
         ];
 
     const furnitureDemand = [
-      { name: "Bedframe 90×200 cm", spec: "Direct-Flip + nieuw matras", pct: 94, status: "Hoog", tone: "terracotta" },
+      { name: "Bedframe 90×200 cm", spec: "Inclusief nieuw matras", pct: 94, status: "Hoog", tone: "terracotta" },
       { name: "Bureau 120×60 cm", spec: "Compact voor 10–14 m²", pct: 89, status: "Krapte", tone: "terracotta" },
       { name: "Kledingkast (2-deurs)", spec: "Max. 90 cm breed", pct: 84, status: "Hoog", tone: "oker" },
       { name: "Bureaustoel ergonomisch", spec: "Gereinigd & getest", pct: 78, status: "Stabiel", tone: "sage" },
@@ -1212,7 +1212,7 @@
           </div>
         </div>
 
-        <svg class="bp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Conversiefunnel van klantreis: AI-Hulp, Showhoek en QR-Paspoort, 48u Samen kiezen, Bestelling afgerond en Nazorg en Terugkoop">
+        <svg class="bp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Conversiefunnel van klantreis: AI-Hulp, Showhoek en QR-Paspoort, 24 uur Samen kiezen, Bestelling afgerond en Nazorg en Terugkoop">
           ${rowsSvg}
         </svg>
         ${hasShielded ? `<p class="small muted" style="margin:0.45rem 0 0;">Stappen met minder dan 25 waarnemingen worden met vaste balkbreedte en zonder percentage afgeschermd (AVG).</p>` : ""}
@@ -1252,7 +1252,7 @@
         color: "#5C8D76"
       },
       {
-        label: "Renovatie-Upgrade (WSD Boxtel)",
+        label: "Renovatie (WSD Boxtel)",
         value: `${metrics.renoPct}%`,
         trend: "+5% pt",
         trendTone: "up",
