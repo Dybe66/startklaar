@@ -16,6 +16,7 @@
   } catch {
     // De keuze blijft bruikbaar als de browser opslag blokkeert.
   }
+  window.cookieChoice = choice;
   notice.hidden = ["analytics", "ads", "all", "necessary"].includes(choice);
 
   function setPreferencesOpen(open) {
@@ -29,6 +30,8 @@
 
   function saveChoice(value) {
     choice = value;
+    window.cookieChoice = value;
+    window.dispatchEvent(new Event("cookiechange"));
     try {
       localStorage.setItem(storageKey, choice);
     } catch {

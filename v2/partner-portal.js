@@ -103,7 +103,6 @@
       avgSqm: 13.4,
       renovationPct: 36,
       deliveryPct: 74,
-      noLiftPct: 34,
       buybackPct: 69,
       basisShare: 0.56,
       warmShare: 0.64,
@@ -117,7 +116,6 @@
       avgSqm: 14.3,
       renovationPct: 31,
       deliveryPct: 79,
-      noLiftPct: 28,
       buybackPct: 66,
       basisShare: 0.50,
       warmShare: 0.59,
@@ -131,7 +129,6 @@
       avgSqm: 13.6,
       renovationPct: 35,
       deliveryPct: 74,
-      noLiftPct: 32,
       buybackPct: 70,
       basisShare: 0.58,
       warmShare: 0.63,
@@ -170,18 +167,18 @@
 
   // Geanonimiseerde cohort-dataset (uitsluitend rijen met n >= 25)
   const COHORTS = [
-    { code: "DB-Q3-BASIS", city: "den-bosch", cityName: "’s-Hertogenbosch", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "11–13 m²", renoPct: 33, delivPct: 72, noLiftPct: 34, buybackPct: 68, convPct: 47, peakIndex: "Hoog (verhuispiek)", avgBudget: 585, n: 64 },
-    { code: "DB-Q3-COMP", city: "den-bosch", cityName: "’s-Hertogenbosch", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "14–16 m²", renoPct: 41, delivPct: 78, noLiftPct: 33, buybackPct: 71, convPct: 49, peakIndex: "Hoog (verhuispiek)", avgBudget: 765, n: 52 },
-    { code: "EHV-Q3-BASIS", city: "eindhoven", cityName: "Eindhoven", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "12–14 m²", renoPct: 29, delivPct: 77, noLiftPct: 28, buybackPct: 65, convPct: 46, peakIndex: "Hoog (verhuispiek)", avgBudget: 605, n: 74 },
-    { code: "EHV-Q3-COMP", city: "eindhoven", cityName: "Eindhoven", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "15–18 m²", renoPct: 35, delivPct: 83, noLiftPct: 27, buybackPct: 69, convPct: 48, peakIndex: "Hoog (verhuispiek)", avgBudget: 790, n: 68 },
-    { code: "TLB-Q3-BASIS", city: "tilburg", cityName: "Tilburg", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "10–13 m²", renoPct: 34, delivPct: 71, noLiftPct: 32, buybackPct: 69, convPct: 45, peakIndex: "Hoog (verhuispiek)", avgBudget: 575, n: 58 },
-    { code: "TLB-Q3-COMP", city: "tilburg", cityName: "Tilburg", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "13–16 m²", renoPct: 38, delivPct: 76, noLiftPct: 31, buybackPct: 72, convPct: 47, peakIndex: "Hoog (verhuispiek)", avgBudget: 750, n: 44 },
-    { code: "DB-Q4-MIX", city: "den-bosch", cityName: "’s-Hertogenbosch", period: "q4", periodLabel: "Q4 (okt–dec)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "12–14 m²", renoPct: 35, delivPct: 73, noLiftPct: 34, buybackPct: 68, convPct: 41, peakIndex: "Normaal", avgBudget: 590, n: 36 },
-    { code: "EHV-Q4-COMP", city: "eindhoven", cityName: "Eindhoven", period: "q4", periodLabel: "Q4 (okt–dec)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "14–17 m²", renoPct: 32, delivPct: 81, noLiftPct: 29, buybackPct: 67, convPct: 42, peakIndex: "Normaal", avgBudget: 775, n: 41 },
-    { code: "TLB-Q4-BASIS", city: "tilburg", cityName: "Tilburg", period: "q4", periodLabel: "Q4 (okt–dec)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "11–14 m²", renoPct: 36, delivPct: 74, noLiftPct: 33, buybackPct: 70, convPct: 40, peakIndex: "Normaal", avgBudget: 580, n: 29 },
-    { code: "DB-Q1-COMP", city: "den-bosch", cityName: "’s-Hertogenbosch", period: "q1", periodLabel: "Q1 (jan–mrt)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "13–16 m²", renoPct: 39, delivPct: 75, noLiftPct: 34, buybackPct: 70, convPct: 43, peakIndex: "2e semester-piek", avgBudget: 760, n: 31 },
-    { code: "EHV-Q1-BASIS", city: "eindhoven", cityName: "Eindhoven", period: "q1", periodLabel: "Q1 (jan–mrt)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "12–15 m²", renoPct: 30, delivPct: 78, noLiftPct: 28, buybackPct: 66, convPct: 42, peakIndex: "2e semester-piek", avgBudget: 595, n: 38 },
-    { code: "TLB-Q1-COMP", city: "tilburg", cityName: "Tilburg", period: "q1", periodLabel: "Q1 (jan–mrt)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "14–16 m²", renoPct: 37, delivPct: 75, noLiftPct: 32, buybackPct: 71, convPct: 41, peakIndex: "2e semester-piek", avgBudget: 745, n: 27 }
+    { code: "DB-Q3-BASIS", city: "den-bosch", cityName: "’s-Hertogenbosch", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "11–13 m²", renoPct: 33, delivPct: 72, buybackPct: 68, convPct: 47, peakIndex: "Hoog (verhuispiek)", avgBudget: 585, n: 64 },
+    { code: "DB-Q3-COMP", city: "den-bosch", cityName: "’s-Hertogenbosch", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "14–16 m²", renoPct: 41, delivPct: 78, buybackPct: 71, convPct: 49, peakIndex: "Hoog (verhuispiek)", avgBudget: 765, n: 52 },
+    { code: "EHV-Q3-BASIS", city: "eindhoven", cityName: "Eindhoven", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "12–14 m²", renoPct: 29, delivPct: 77, buybackPct: 65, convPct: 46, peakIndex: "Hoog (verhuispiek)", avgBudget: 605, n: 74 },
+    { code: "EHV-Q3-COMP", city: "eindhoven", cityName: "Eindhoven", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "15–18 m²", renoPct: 35, delivPct: 83, buybackPct: 69, convPct: 48, peakIndex: "Hoog (verhuispiek)", avgBudget: 790, n: 68 },
+    { code: "TLB-Q3-BASIS", city: "tilburg", cityName: "Tilburg", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "10–13 m²", renoPct: 34, delivPct: 71, buybackPct: 69, convPct: 45, peakIndex: "Hoog (verhuispiek)", avgBudget: 575, n: 58 },
+    { code: "TLB-Q3-COMP", city: "tilburg", cityName: "Tilburg", period: "q3", periodLabel: "Q3 (jul–sep)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "13–16 m²", renoPct: 38, delivPct: 76, buybackPct: 72, convPct: 47, peakIndex: "Hoog (verhuispiek)", avgBudget: 750, n: 44 },
+    { code: "DB-Q4-MIX", city: "den-bosch", cityName: "’s-Hertogenbosch", period: "q4", periodLabel: "Q4 (okt–dec)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "12–14 m²", renoPct: 35, delivPct: 73, buybackPct: 68, convPct: 41, peakIndex: "Normaal", avgBudget: 590, n: 36 },
+    { code: "EHV-Q4-COMP", city: "eindhoven", cityName: "Eindhoven", period: "q4", periodLabel: "Q4 (okt–dec)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "14–17 m²", renoPct: 32, delivPct: 81, buybackPct: 67, convPct: 42, peakIndex: "Normaal", avgBudget: 775, n: 41 },
+    { code: "TLB-Q4-BASIS", city: "tilburg", cityName: "Tilburg", period: "q4", periodLabel: "Q4 (okt–dec)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "11–14 m²", renoPct: 36, delivPct: 74, buybackPct: 70, convPct: 40, peakIndex: "Normaal", avgBudget: 580, n: 29 },
+    { code: "DB-Q1-COMP", city: "den-bosch", cityName: "’s-Hertogenbosch", period: "q1", periodLabel: "Q1 (jan–mrt)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "13–16 m²", renoPct: 39, delivPct: 75, buybackPct: 70, convPct: 43, peakIndex: "2e semester-piek", avgBudget: 760, n: 31 },
+    { code: "EHV-Q1-BASIS", city: "eindhoven", cityName: "Eindhoven", period: "q1", periodLabel: "Q1 (jan–mrt)", pkg: "basis", pkgLabel: "Basis (€ 499)", roomRange: "12–15 m²", renoPct: 30, delivPct: 78, buybackPct: 66, convPct: 42, peakIndex: "2e semester-piek", avgBudget: 595, n: 38 },
+    { code: "TLB-Q1-COMP", city: "tilburg", cityName: "Tilburg", period: "q1", periodLabel: "Q1 (jan–mrt)", pkg: "compleet", pkgLabel: "Compleet (€ 699)", roomRange: "14–16 m²", renoPct: 37, delivPct: 75, buybackPct: 71, convPct: 41, peakIndex: "2e semester-piek", avgBudget: 745, n: 27 }
   ];
 
   // Dataproducten voor gesimuleerde B2B dataverkoop (demo, geen echt geld)
@@ -201,8 +198,8 @@
       price: 650,
       billingLabel: "€ 650 / maand",
       audience: "Woningcorporaties & campusbeheerders",
-      desc: "Uitgebreide cohortfeed met lift vs. trappenhuis, afhalen Boxtel, conversiepercentage en CSV-export voor capaciteitsplanning.",
-      fields: ["Lift vs. trappenhuis %", "Afhalen Boxtel %", "Conversie AI-Hulp -> Pakket", "Cohort CSV-feed"]
+      desc: "Uitgebreide cohortfeed met bezorging, afhalen Boxtel, conversiepercentage en CSV-export voor capaciteitsplanning.",
+      fields: ["Bezorging %", "Afhalen Boxtel %", "Conversie AI-Hulp -> Pakket", "Cohort CSV-feed"]
     },
     {
       id: "impact",
@@ -249,7 +246,7 @@
         { date: "14 okt 2026", file: "studentenkamertrends-q3-2026.csv" }
       ],
       timeline: [
-        { date: "08 dec 2026", tag: "Gesprek", text: "Positief over lift/trap-data voor nieuwe complexen in Paleiskwartier." },
+        { date: "08 dec 2026", tag: "Gesprek", text: "Positief over bezorgdata voor nieuwe complexen in Paleiskwartier." },
         { date: "14 okt 2026", tag: "Rapport", text: "Q3-verhuispiekrapport gedeeld met afdeling Vastgoed." }
       ]
     },
@@ -367,7 +364,7 @@
       hasActionThisWeek: true,
       contact: {
         person: "T. Peeters (fictief)",
-        role: "Werkleider Hout & Montage",
+        role: "Werkleider Hout & Renovatie",
         email: "demo-werkplaats@wsd-boxtel.example",
         phone: "0411-000 06 09 (demo)"
       },
@@ -518,7 +515,6 @@
     let avgSqm = 0;
     let renoPct = 0;
     let delivPct = 0;
-    let noLiftPct = 0;
     let buybackPct = 0;
     let basisShare = 0;
     let warmShare = 0;
@@ -530,7 +526,6 @@
       avgSqm += c.avgSqm * w;
       renoPct += c.renovationPct * w;
       delivPct += c.deliveryPct * w;
-      noLiftPct += c.noLiftPct * w;
       buybackPct += c.buybackPct * w;
       basisShare += c.basisShare * w;
       warmShare += c.warmShare * w;
@@ -540,7 +535,6 @@
     avgSqm = Math.round((avgSqm + pkg.sqmDelta) * 10) / 10;
     renoPct = Math.max(15, Math.min(60, Math.round(renoPct + pkg.renoDelta)));
     delivPct = Math.round(delivPct + (PSTATE.pkg === "compleet" ? 4 : PSTATE.pkg === "basis" ? -3 : 0));
-    noLiftPct = Math.round(noLiftPct);
     buybackPct = Math.round(buybackPct + (PSTATE.period === "q3" ? 2 : 0));
     avgOrder = Math.round(avgOrder + pkg.orderDelta);
 
@@ -605,7 +599,7 @@
       { label: "AI-Hulp", count: totalReq, desc: "Kamerprofiel zonder persoonsgegevens" },
       { label: "Reservering van 24 uur", count: think24, desc: "Ouder & student kiezen samen" },
       { label: "Levering gepland", count: Math.round(totalOrders * 0.24), desc: "Ingepland vanuit loods Boxtel" },
-      { label: "7-dagen nazorg", count: Math.round(totalOrders * 0.61), desc: "Check-in op maat & montage" },
+      { label: "7-dagen nazorg", count: Math.round(totalOrders * 0.61), desc: "Check-in op maat en levering" },
       { label: "Terugkoop aangemeld", count: Math.round(totalOrders * 0.19), desc: "20–30% retourwaarde aangevraagd" }
     ];
 
@@ -652,9 +646,7 @@
       avgSqm,
       renoPct,
       delivPct,
-      noLiftPct,
       pickupPct: 100 - delivPct,
-      liftPct: Math.max(10, delivPct - noLiftPct),
       buybackPct,
       co2Ton,
       basisShare,
@@ -741,18 +733,16 @@
       return {
         available: true,
         reason: "",
-        headers: ["Cohortcode", "Stad", "Periode", "Pakket", "Maandtrend_periode", "Lift_of_BG_pct", "Zonder_lift_pct", "Afhalen_Boxtel_pct", "Conversie_pct", "Gem_budget_EUR", "Steekproef_n"],
+        headers: ["Cohortcode", "Stad", "Periode", "Pakket", "Maandtrend_periode", "Bezorging_pct", "Afhalen_Boxtel_pct", "Conversie_pct", "Gem_budget_EUR", "Steekproef_n"],
         rows: cohorts.map((c) => {
           const pickup = Math.max(0, 100 - c.delivPct);
-          const lift = Math.max(0, c.delivPct - c.noLiftPct);
           return [
             c.code,
             c.cityName,
             c.periodLabel,
             c.pkgLabel,
             periodTrendMap[c.period] || "Stabiel studiejaarverloop",
-            `${lift}%`,
-            `${c.noLiftPct}%`,
+            `${c.delivPct}%`,
             `${pickup}%`,
             `${c.convPct}%`,
             c.avgBudget,
@@ -1238,7 +1228,7 @@
         value: fmtEur(metrics.avgOrder),
         trend: "+6%",
         trendTone: "up",
-        sub: "Pakket + renovatie + bezorging",
+        sub: "Pakket inclusief bezorging + eventuele renovatie",
         spark: [610, 625, 640, 655, 650, 668, 672, metrics.avgOrder],
         color: "#2E6F4E"
       },
@@ -1261,11 +1251,11 @@
         color: "#B2623E"
       },
       {
-        label: "Bezorging & montage",
+        label: "Gratis bezorging",
         value: `${metrics.delivPct}%`,
-        trend: `${metrics.noLiftPct}% zonder lift`,
+        trend: `Vier plekken per rijdag`,
         trendTone: "warn",
-        sub: `${metrics.pickupPct}% kiest gratis afhalen Boxtel`,
+        sub: `${metrics.pickupPct}% kiest afhalen met € 25 korting`,
         spark: [68, 70, 72, 75, 74, 75, 76, metrics.delivPct],
         color: "#C78B36"
       },
@@ -1585,15 +1575,13 @@
           <h3>Woonsituatie &amp; Leveringsvoorkeur</h3>
           <p class="small muted">Verdeling levertype en studentenkamer-oppervlakte</p>
 
-          <div class="bp-sublabel">Levering &amp; toegang</div>
-          <div class="bp-stacked-bar" role="img" aria-label="Leveringsvoorkeur: ${metrics.liftPct}% begane grond of lift, ${metrics.noLiftPct}% trappenhuis zonder lift, ${metrics.pickupPct}% afhalen Boxtel">
-            <div style="width:${metrics.liftPct}%; background:#163A2A;" title="Begane grond / lift"></div>
-            <div style="width:${metrics.noLiftPct}%; background:#B2623E;" title="Trappenhuis zonder lift"></div>
+          <div class="bp-sublabel">Levering</div>
+          <div class="bp-stacked-bar" role="img" aria-label="Leveringsvoorkeur: ${metrics.delivPct}% bezorging, ${metrics.pickupPct}% afhalen Boxtel">
+            <div style="width:${metrics.delivPct}%; background:#163A2A;" title="Gratis bezorging"></div>
             <div style="width:${metrics.pickupPct}%; background:#C78B36;" title="Afhalen Boxtel"></div>
           </div>
           <div class="bp-legend-stack small">
-            <span><i class="bp-dot" style="background:#163A2A;"></i> Begane grond / lift: <strong>${metrics.liftPct}%</strong></span>
-            <span><i class="bp-dot" style="background:#B2623E;"></i> Trappenhuis (geen lift): <strong>${metrics.noLiftPct}%</strong></span>
+            <span><i class="bp-dot" style="background:#163A2A;"></i> Gratis bezorging: <strong>${metrics.delivPct}%</strong></span>
             <span><i class="bp-dot" style="background:#C78B36;"></i> Afhalen Loods Boxtel: <strong>${metrics.pickupPct}%</strong></span>
           </div>
 

@@ -9,7 +9,7 @@ const DATA = {
       id: "basis",
       name: "Pakket Basis",
       price: 499,
-      renovationPrice: 99,
+      renovationPrice: 119,
       furnitureValue: 400,
       summary: "Bedframe (90×200), bureau, bureaustoel, kledingkast + nieuw verzegeld matras.",
       items: [
@@ -24,7 +24,7 @@ const DATA = {
       id: "compleet",
       name: "Pakket Compleet",
       price: 699,
-      renovationPrice: 125,
+      renovationPrice: 119,
       furnitureValue: 530,
       summary: "Alles uit Basis + nachtkastje, wandplank/boekenkastje, nieuw beddengoedpakket, lamp, spiegel en prullenbak.",
       items: [
@@ -66,7 +66,6 @@ const DATA = {
       finish: "standaard",
       price: 119,
       dims: "206 × 96 × 75 cm",
-      stock: "Boxtel (1 stuk)",
       condition: "Goede staat — klein krasje aan voeteneinde",
       check: "Constructie stevig · Lattenbodem compleet · Gereinigd",
       img: "images/studio/bed-grenen.jpg"
@@ -80,7 +79,6 @@ const DATA = {
       finish: "Gerenoveerd",
       price: 149,
       dims: "205 × 96 × 78 cm",
-      stock: "Boxtel (1 stuk)",
       condition: "Zeer goed — licht opgeschuurd en mat gelakt via WSD Boxtel",
       check: "Constructie stevig · Nieuwe hoekbeugels · Mat gelakt",
       img: "images/studio/bed-eiken.jpg"
@@ -94,7 +92,6 @@ const DATA = {
       finish: "standaard",
       price: 109,
       dims: "204 × 94 × 85 cm",
-      stock: "Boxtel (2 stuks)",
       condition: "Zeer goed — strak gepoedercoat frame zonder deuken",
       check: "Lasnaden gecontroleerd · Lattenbodem compleet · Gereinigd",
       img: "images/studio/bed-staal-zwart.jpg"
@@ -108,7 +105,6 @@ const DATA = {
       finish: "Gerenoveerd",
       price: 139,
       dims: "206 × 95 × 82 cm",
-      stock: "Showhoek + Boxtel",
       condition: "Zeer goed — karaktervol vintage hout, opnieuw geolied",
       check: "Constructie stevig · Hoofdbord hersteld · Warm geolied",
       img: "images/studio/bed-vintage-walnoot.jpg"
@@ -122,7 +118,6 @@ const DATA = {
       finish: "standaard",
       price: 89,
       dims: "120 × 60 × 74 cm",
-      stock: "Showhoek + Boxtel",
       condition: "Goede staat — lichte kras van 2 cm op linkerhoek",
       check: "Constructie stevig · Lades lopen soepel · Blad geolied",
       img: "images/studio/bureau-eiken.jpg"
@@ -136,7 +131,6 @@ const DATA = {
       finish: "standaard",
       price: 79,
       dims: "110 × 58 × 74 cm",
-      stock: "Boxtel (2 stuks)",
       condition: "Zeer goed — nauwelijks zichtbare gebruikssporen",
       check: "Poten gecontroleerd · Lade soepel · Blad gereinigd",
       img: "images/studio/bureau-berken.jpg"
@@ -150,7 +144,6 @@ const DATA = {
       finish: "standaard",
       price: 75,
       dims: "120 × 60 × 74 cm",
-      stock: "Boxtel (2 stuks)",
       condition: "Goede staat — strak mat wit blad met stalen frame",
       check: "Frame waterpas · Krasvrij werkblad · Gereinigd",
       img: "images/studio/bureau-modern-wit.jpg"
@@ -164,7 +157,6 @@ const DATA = {
       finish: "Gerenoveerd",
       price: 109,
       dims: "115 × 60 × 75 cm",
-      stock: "Boxtel (1 stuk)",
       condition: "Zeer goed — jaren 70 design, geschuurd & gewaxt via WSD",
       check: "Massief hout · 2 lades soepel · Opnieuw gewaxt",
       img: "images/studio/bureau-vintage-hout.jpg"
@@ -178,7 +170,6 @@ const DATA = {
       finish: "Gerenoveerd",
       price: 85,
       dims: "56 × 56 × 84 cm",
-      stock: "Showhoek + Boxtel",
       condition: "Zeer goed — warme cognac bekleding, poten nagelopen",
       check: "Stiksel intact · Eiken poten stevig · Gereinigd",
       img: "images/studio/stoel-retro-cognac.jpg"
@@ -192,8 +183,7 @@ const DATA = {
       finish: "Gerenoveerd",
       price: 79,
       dims: "58 × 58 × 92 cm",
-      stock: "Showhoek + Boxtel",
-      condition: "Zeer goed — nieuwe wieltjes gemonteerd",
+      condition: "Zeer goed — nieuwe wieltjes",
       check: "Gasveer getest · Nieuwe wielen · Bekleding gereinigd",
       img: "images/studio/stoel-salie.jpg"
     },
@@ -206,7 +196,6 @@ const DATA = {
       finish: "standaard",
       price: 65,
       dims: "60 × 60 × 96 cm",
-      stock: "Boxtel (3 stuks)",
       condition: "Goede staat — ademende rugleuning, gasveer getest",
       check: "Gasveer getest · Wielen soepel · Stoomgereinigd",
       img: "images/studio/stoel-mesh-zwart.jpg"
@@ -220,7 +209,6 @@ const DATA = {
       finish: "standaard",
       price: 139,
       dims: "80 × 55 × 190 cm",
-      stock: "Boxtel (1 stuk)",
       condition: "Goede staat — scharnieren vernieuwd",
       check: "Deuren sluiten recht · Hangroede & 3 planken compleet",
       img: "images/studio/kast-hout.jpg"
@@ -234,7 +222,6 @@ const DATA = {
       finish: "Gerenoveerd",
       price: 149,
       dims: "82 × 54 × 192 cm",
-      stock: "Boxtel (1 stuk)",
       condition: "Zeer goed — fris geschilderd & nieuwe greepjes (WSD Boxtel)",
       check: "Nieuwe greepjes · Scharnieren gesteld · Krasvrij",
       img: "images/studio/kast-wit.jpg"
@@ -248,7 +235,6 @@ const DATA = {
       finish: "Gerenoveerd",
       price: 159,
       dims: "95 × 56 × 195 cm",
-      stock: "Boxtel (1 stuk)",
       condition: "Zeer goed — karaktervolle klassieke kast met onderlade",
       check: "Massief grenen · Onderlade soepel · Slot & knoppen nagekeken",
       img: "images/studio/kast-vintage-grenen.jpg"
@@ -264,7 +250,7 @@ const STATE = {
   detailPhotoIdx: 0,
   // Gratis keuzehulp invoer
   aiArea: 14,
-  aiCity: "’s-Hertogenbosch",
+  aiCity: "Den Bosch",
   aiBudget: 650,
   aiConsent: false,
   aiRenovation: false,
@@ -289,9 +275,8 @@ const STATE = {
   },
   // Winkelmand bezorging & formulier
   postcode: "5211 AB",
-  postcodeValid: true,
-  delivery: "bezorgen", // afhalen | bezorgen | bezorgen-trap
-  timeslot: "Donderdag 18 aug (09:00–13:00)",
+  delivery: "bezorgen",
+  timeslot: "",
   customerName: "Erik de Vries",
   customerEmail: "erik@voorbeeld.nl",
   customerPhone: "06-12345678",
@@ -316,10 +301,8 @@ function eur(n) {
   return "€ " + Number(n).toLocaleString("nl-NL");
 }
 
-function getDeliveryCost() {
-  if (STATE.delivery === "afhalen") return 0;
-  if (STATE.delivery === "bezorgen-trap") return 129;
-  return 99;
+function deliveryAdjustment() {
+  return STATE.delivery === "afhalen" && STATE.cart.length ? -25 : 0;
 }
 
 function getCartSubtotal() {
@@ -365,10 +348,12 @@ function addPackageToCart(pkgId, styleId, renovation) {
   const pkg = DATA.packages[pkgId];
   const st = DATA.styles[styleId];
   const price = pkg.price + (renovation ? pkg.renovationPrice : 0);
+  const ids = packageItems(pkg, st).map(item => item.id);
+  if (!canAdd(ids)) return;
   const finishLabel = renovation ? " (Gerenoveerd)" : "";
   STATE.cart.push({
     uid: `pkg-${pkgId}-${styleId}-${renovation ? "ren" : "df"}-${Date.now()}`,
-    type: "package",
+    type: "package", ids,
     pkgId,
     styleId,
     renovation,
@@ -378,12 +363,14 @@ function addPackageToCart(pkgId, styleId, renovation) {
     img: st.roomImg
   });
   // Reservering blijft standaard uit tot de gebruiker daar expliciet op klikt in de Winkelmand
+  if (STATE.reservationActive && holdItems()) saveHold();
   updateCartBadge();
   showToast(`${pkg.name} toegevoegd aan je Winkelmand`);
   navigate("/winkelmand");
 }
 
 function addFurnitureToCart(itemId) {
+  if (!canAdd([itemId])) return;
   const item = getFurnitureById(itemId);
   STATE.cart.push({
     uid: `item-${item.id}-${Date.now()}`,
@@ -394,12 +381,15 @@ function addFurnitureToCart(itemId) {
     furnitureValue: item.price,
     img: item.img
   });
+  if (STATE.reservationActive && holdItems()) saveHold();
   updateCartBadge();
+  refreshStockButtons(document);
   showToast(`${item.name} toegevoegd aan je Winkelmand`);
 }
 
 function removeFromCart(uid) {
   const removed = STATE.cart.find(item => item.uid === uid);
+  releaseItems(removed ? lineIds(removed) : []);
   STATE.cart = STATE.cart.filter((i) => i.uid !== uid);
   if (STATE.cart.length === 0) {
     STATE.reservationActive = false;
@@ -407,6 +397,7 @@ function removeFromCart(uid) {
   }
   updateCartBadge();
   render();
+  saveHold();
   if (removed) showToast(removed.title + " verwijderd uit je winkelmand");
 }
 
@@ -415,17 +406,18 @@ function activateReservationFromCart() {
     showToast("Zet eerst een pakket of meubel in je Winkelmand.");
     return;
   }
+  if (!holdItems()) return;
   STATE.reservationActive = true;
-  if (!STATE.reservationEndsAt) {
-    STATE.reservationEndsAt = Date.now() + 24 * 60 * 60 * 1000;
-  }
+  saveHold();
   showToast("Reservering van 24 uur aangezet! Bekijk je keuze bij Samen kiezen.");
   navigate("/samen-kiezen");
 }
 
 function stopReservation() {
+  releaseItems(cartIds());
   STATE.reservationActive = false;
   STATE.reservationEndsAt = null;
+  saveHold();
   showToast("Reservering van 24 uur is uitgezet.");
   render();
 }
@@ -498,8 +490,8 @@ function renderFaq() {
           <p>Ja, in de <a href="#/showhoek">showhoek</a> kun je de meubels bekijken en voelen.</p>
         </details>
         <details class="card disclosure">
-          <summary>Wat kost bezorgen en monteren?</summary>
-          <p>Afhalen in Boxtel is gratis. Bezorgen en monteren kost € 99 op de begane grond of met lift, en € 129 als we de trap op moeten.</p>
+          <summary>Wat kost bezorgen of afhalen?</summary>
+          <p>We bezorgen gratis in Den Bosch, Eindhoven en Tilburg en zetten alles in één rit op de kamer. Zelf afhalen in Boxtel geeft € 25 korting. <a href="#/bezorgen">Bekijk de bezorginformatie</a>.</p>
         </details>
         <details class="card disclosure">
           <summary>Hoe werkt terugkoop?</summary>
@@ -523,10 +515,11 @@ function renderHome() {
     <section class="hero">
       <div>
         <h1>Richt samen je eerste kamer in</h1>
-        <p>Vanaf € 499 krijg je gecontroleerde tweedehands meubels en een nieuw, verzegeld matras.</p>
+        <p><strong>Basis € 499 · Compleet € 699 · gratis bezorgd</strong></p>
+        <p>Gecontroleerde tweedehands meubels met een nieuw matras. Vanuit Boxtel naar Den Bosch, Eindhoven en Tilburg.</p>
         <div class="actions">
-          <a href="#/pakketten" class="btn btn-primary">Bekijk pakketten</a>
-          <a href="#/ai-hulp" class="btn btn-secondary">Gratis keuzehulp</a>
+          <a href="#/kosten" class="btn btn-primary">Wat kost de eerste kamer?</a>
+          <a href="#/stijlen" class="btn btn-secondary">Kies je eigen stijl</a>
         </div>
       </div>
       <div class="hero-img-wrap" onclick="openLightbox('images/studio/kamer-warm-hout-studio.jpg', 'Pakket Basis — Stijl Warm Hout (€ 499)')">
@@ -553,7 +546,7 @@ function renderHome() {
         <div class="card">
           <span class="badge badge-wood" style="margin-bottom: 0.5rem;">Stap 3</span>
           <h3>Geleverd &amp; later teruggekocht</h3>
-          <p class="muted">Gratis afhalen in Boxtel of bezorgd &amp; gemonteerd (€ 99 / € 129). Na 2–4 jaar 20–30% terug in geld.</p>
+          <p class="muted">Gratis bezorgd of € 25 korting bij afhalen in Boxtel. Na 2–4 jaar 20–30% terug in geld.</p>
           <div class="actions"><a href="#/terugkoop" class="btn btn-primary btn-sm">Hoe terugkoop werkt</a></div>
         </div>
       </div>
@@ -574,8 +567,9 @@ function renderHome() {
             <h3>Pakket Basis</h3>
             <span class="price-tag">€ 499</span>
           </div>
+          <p class="small">Inclusief bezorging en btw</p>
           <p class="muted">${DATA.packages.basis.summary}</p>
-          <p class="small muted">Optioneel laten renoveren (+ € 99)</p>
+          <p class="small muted">Optioneel laten renoveren (+ € 119)</p>
           <div class="actions">
             <button type="button" class="btn btn-primary" onclick="openProduct('basis', 'warm-hout')">Bekijk Pakket Basis</button>
             <button type="button" class="btn btn-secondary" onclick="addPackageToCart('basis', 'warm-hout', false)">In Winkelmand</button>
@@ -587,8 +581,9 @@ function renderHome() {
             <h3>Pakket Compleet</h3>
             <span class="price-tag">€ 699</span>
           </div>
+          <p class="small">Inclusief bezorging en btw</p>
           <p class="muted">${DATA.packages.compleet.summary}</p>
-          <p class="small muted">Optioneel laten renoveren (+ € 125)</p>
+          <p class="small muted">Optioneel laten renoveren (+ € 119)</p>
           <div class="actions">
             <button type="button" class="btn btn-primary" onclick="openProduct('compleet', 'licht-rustig')">Bekijk Pakket Compleet</button>
             <button type="button" class="btn btn-secondary" onclick="addPackageToCart('compleet', 'licht-rustig', false)">In Winkelmand</button>
@@ -622,7 +617,7 @@ function renderHome() {
                   <h3>${item.name}</h3>
                   <span class="catalog-price">${eur(item.price)}</span>
                 </div>
-                <p class="small muted" style="margin:0;">${item.dims}</p>
+                <p class="small muted" style="margin:0;">${item.dims} · ${stockLabel(item.id)}</p>
                 <div class="catalog-card-actions">
                   <button type="button" class="btn btn-primary btn-sm" onclick="addFurnitureToCart('${item.id}')">Winkelmand</button>
                   <button type="button" class="btn btn-secondary btn-sm" onclick="openQr('${item.id}')">Details</button>
@@ -665,7 +660,7 @@ function renderHome() {
             </tr>
             <tr>
               <td>Bezorging</td>
-              <td>✓ € 99 / gratis</td>
+              <td>✓ Gratis</td>
               <td>Meerprijs</td>
               <td>✓ Incl.</td>
               <td>✗ Zelf ophalen</td>
@@ -689,7 +684,7 @@ function renderHome() {
         <div class="card">
           ${rating(5)}
           <p><strong>“Eindelijk vooraf weten wat het kost.”</strong></p>
-          <p class="small muted">“We zijn eerst samen naar de showhoek gereden om het matras en de kast te zien. Binnen één ochtend stond alles gemonteerd in Den Bosch.” — <em>Erik (54), vader van student</em></p>
+          <p class="small muted">“We zijn eerst samen naar de showhoek gereden om het matras en de kast te zien. Binnen één ochtend stond alles op de kamer in Den Bosch.” — <em>Erik (54), vader van student</em></p>
         </div>
         <div class="card">
           ${rating(4)}
@@ -715,34 +710,33 @@ function renderAdvice() {
     <a href="#/pakketten">Zelf pakketten bekijken</a>`;
 
   const cost = pkg => pkg.price + (STATE.aiRenovation ? pkg.renovationPrice : 0);
-  const delivery = 99;
   const minArea = 13;
-  const completeCost = cost(DATA.packages.compleet) + delivery;
+  const completeCost = cost(DATA.packages.compleet);
   const space = STATE.aiArea >= minArea;
   const affordable = STATE.aiBudget >= completeCost;
   const pkg = space && affordable ? DATA.packages.compleet : DATA.packages.basis;
   const price = cost(pkg);
-  const total = price + delivery;
+  const pickup = price - 25;
   const style = pkg.id === "basis" ? "warm-hout" : "licht-rustig";
   const reason = !space
     ? `Voor je kamer van ${STATE.aiArea} m² adviseren we de compacte basis. Voor Compleet met extra meubels rekenen we vanaf ${minArea} m².`
     : !affordable
       ? `Je kamer is ${STATE.aiArea} m². Compleet kost met bezorging ${eur(completeCost)}, boven je budget van ${eur(STATE.aiBudget)}.`
       : `Je kamer van ${STATE.aiArea} m² haalt de richtgrens van ${minArea} m² voor de extra meubels. Compleet blijft binnen je budget van ${eur(STATE.aiBudget)}.`;
-  const warning = price > STATE.aiBudget
-    ? `Ook bij afhalen kom je ${eur(price - STATE.aiBudget)} boven je budget uit.`
-    : total > STATE.aiBudget ? "Dit past alleen bij gratis afhalen in Boxtel binnen je budget." : "";
-  return `<span class="badge badge-sage">${price > STATE.aiBudget ? "Geen pakket binnen budget" : "Jouw pakketadvies"}</span>
+  const warning = pickup > STATE.aiBudget
+    ? `Ook bij afhalen kom je ${eur(pickup - STATE.aiBudget)} boven je budget uit.`
+    : price > STATE.aiBudget ? "Met € 25 afhaalkorting past dit pakket binnen je budget." : "";
+  return `<span class="badge badge-sage">${pickup > STATE.aiBudget ? "Geen pakket binnen budget" : "Jouw pakketadvies"}</span>
     <h2>${pkg.name}</h2>
     <p>${reason}</p>
     <p>${pkg.summary}</p>
-    <p><strong>${eur(total)} met bezorging in ${STATE.aiCity}</strong><br>
-      ${eur(price)} bij afhalen in Boxtel${STATE.aiRenovation ? ", inclusief renovatie" : ""}.</p>
+    <p><strong>${eur(price)} inclusief bezorging in ${STATE.aiCity}</strong><br>
+      ${eur(pickup)} bij afhalen in Boxtel${STATE.aiRenovation ? ", inclusief renovatie" : ""}.</p>
     ${warning ? `<p class="notice"><strong>${warning}</strong></p>` : ""}
-    <p class="small muted">De oppervlakte is een richtlijn. Controleer de meubelmaten en ruimte voor deuren. Zonder lift kan bezorgen € 30 extra kosten.</p>
+    <p class="small muted">De oppervlakte is een richtlijn. Controleer de meubelmaten en ruimte voor deuren.</p>
     <div class="actions">
       <button type="button" class="btn btn-primary" onclick="openProduct('${pkg.id}', '${style}', ${STATE.aiRenovation})">Bekijk maten en kies je stijl</button>
-      <a href="#/pakketten" class="btn btn-secondary">Vergelijk pakketten</a>
+      <a href="#/pakketten" class="btn btn-secondary">Vergelijk pakketten</a>${shareAdvice(pkg)}
     </div>`;
 }
 
@@ -775,7 +769,7 @@ function renderAiHulp() {
         <div class="field-group">
           <label for="ai-city">Studentenstad</label>
           <select id="ai-city" onchange="updateAdvice(this, 'aiCity')">
-            <option value="’s-Hertogenbosch" ${STATE.aiCity === "’s-Hertogenbosch" ? "selected" : ""}>’s-Hertogenbosch (20 min vanaf Boxtel)</option>
+            <option value="Den Bosch" ${STATE.aiCity === "Den Bosch" ? "selected" : ""}>Den Bosch (20 min vanaf Boxtel)</option>
             <option value="Eindhoven" ${STATE.aiCity === "Eindhoven" ? "selected" : ""}>Eindhoven (22 min vanaf Boxtel)</option>
             <option value="Tilburg" ${STATE.aiCity === "Tilburg" ? "selected" : ""}>Tilburg (24 min vanaf Boxtel)</option>
           </select>
@@ -788,7 +782,7 @@ function renderAiHulp() {
 
         <div class="field-group">
           <label class="advice-check"><input type="checkbox" ${STATE.aiRenovation ? "checked" : ""} onchange="updateAdvice(this, 'aiRenovation')" />
-            Renovatie meerekenen (Basis + € 99, Compleet + € 125)</label>
+            Renovatie meerekenen (+ € 119 per pakket)</label>
         </div>
         <label class="advice-check consent-line"><input id="ai-consent" type="checkbox" ${STATE.aiConsent ? "checked" : ""} onchange="updateAdvice(this, 'aiConsent')" />
           Ik geef toestemming om mijn invoer voor dit pakketadvies te gebruiken.</label>
@@ -877,8 +871,9 @@ ${onlyFurniture ? '<a href="#/pakketten">‹ Terug naar pakketten</a>' : `    <d
             <h3>Pakket Basis</h3>
             <span class="price-tag">€ 499</span>
           </div>
+          <p class="small">Inclusief bezorging en btw</p>
           <p class="muted">${DATA.packages.basis.summary}</p>
-          <p class="small"><strong>Laten renoveren via WSD Boxtel:</strong> + € 99</p>
+          <p class="small"><strong>Laten renoveren via WSD Boxtel:</strong> + € 119</p>
           <div class="actions">
             <button type="button" class="btn btn-primary" onclick="openProduct('basis', 'warm-hout')">Bekijk &amp; stel samen</button>
             <button type="button" class="btn btn-secondary" onclick="addPackageToCart('basis', 'warm-hout', false)">In Winkelmand</button>
@@ -891,8 +886,9 @@ ${onlyFurniture ? '<a href="#/pakketten">‹ Terug naar pakketten</a>' : `    <d
             <h3>Pakket Compleet</h3>
             <span class="price-tag">€ 699</span>
           </div>
+          <p class="small">Inclusief bezorging en btw</p>
           <p class="muted">${DATA.packages.compleet.summary}</p>
-          <p class="small"><strong>Laten renoveren via WSD Boxtel:</strong> + € 125</p>
+          <p class="small"><strong>Laten renoveren via WSD Boxtel:</strong> + € 119</p>
           <div class="actions">
             <button type="button" class="btn btn-primary" onclick="openProduct('compleet', 'licht-rustig')">Bekijk &amp; stel samen</button>
             <button type="button" class="btn btn-secondary" onclick="addPackageToCart('compleet', 'licht-rustig', false)">In Winkelmand</button>
@@ -961,7 +957,7 @@ ${onlyFurniture ? '<a href="#/pakketten">‹ Terug naar pakketten</a>' : `    <d
                   <h3>${item.name}</h3>
                   <span class="catalog-price">${eur(item.price)}</span>
                 </div>
-                <p class="small muted" style="margin:0;">${item.dims} · ${item.stock}</p>
+                <p class="small muted" style="margin:0;">${item.dims} · ${stockLabel(item.id)}</p>
                 <p class="small" style="margin:0; color:var(--text-muted);">${item.condition}</p>
                 <div class="catalog-card-actions">
                   <button type="button" class="btn btn-primary btn-sm" onclick="addFurnitureToCart('${item.id}')">Winkelmand</button>
@@ -992,17 +988,14 @@ function openProduct(pkgId, styleId, renovation = false) {
   STATE.detailPkg = pkgId || "basis";
   STATE.detailStyle = styleId || "warm-hout";
   STATE.detailPhotoIdx = 0;
-  navigate("/product");
+  navigate("/product/" + STATE.detailPkg + "/" + STATE.detailStyle + (renovation ? "/renovatie" : ""));
 }
 
 function renderProductDetail() {
   const pkg = DATA.packages[STATE.detailPkg];
   const st = DATA.styles[STATE.detailStyle];
   const total = pkg.price + (STATE.detailRenovation ? pkg.renovationPrice : 0);
-  const items = pkg.items.map((x) => {
-    const styleName = st.name;
-    return DATA.furniture.find((f) => f.category === x.key && f.style === styleName) || getFurnitureById(x.id);
-  });
+  const items = packageItems(pkg, st);
 
   const gallery = [
     { src: st.roomImg, cap: `${pkg.name} — Kameropstelling ${st.name}` },
@@ -1031,23 +1024,23 @@ function renderProductDetail() {
       </div>
 
       <div class="card">
-        <span class="badge badge-sage" style="margin-bottom:0.5rem;">Direct op voorraad · Loods Boxtel</span>
+        <span class="badge badge-sage" style="margin-bottom:0.5rem;">${items.every(i => available(i.id)) ? "Beschikbaar" : "Controleer beschikbaarheid"} · Loods Boxtel</span>
         <h1>${pkg.name} — ${st.name}</h1>
-        <p class="price-tag">${eur(total)} <span class="price-sub">incl. btw nieuw &amp; margeregeling flip</span></p>
+        <p class="price-tag">${eur(total)} <span class="price-sub">incl. btw en bezorging</span></p>
 
         <div class="field-group">
           <label>Kies pakket</label>
           <div class="pill-group">
-            <button type="button" class="pill-btn ${STATE.detailPkg === "basis" ? "active" : ""}" onclick="STATE.detailPkg='basis'; render();">Pakket Basis (€ 499)</button>
-            <button type="button" class="pill-btn ${STATE.detailPkg === "compleet" ? "active" : ""}" onclick="STATE.detailPkg='compleet'; render();">Pakket Compleet (€ 699)</button>
+            <button type="button" class="pill-btn ${STATE.detailPkg === "basis" ? "active" : ""}" onclick="openProduct('basis',STATE.detailStyle,STATE.detailRenovation)">Pakket Basis (€ 499)</button>
+            <button type="button" class="pill-btn ${STATE.detailPkg === "compleet" ? "active" : ""}" onclick="openProduct('compleet',STATE.detailStyle,STATE.detailRenovation)">Pakket Compleet (€ 699)</button>
           </div>
         </div>
 
         <div class="field-group">
           <label>Kies stijl</label>
           <div class="pill-group">
-            <button type="button" class="pill-btn ${STATE.detailStyle === "warm-hout" ? "active" : ""}" onclick="STATE.detailStyle='warm-hout'; STATE.detailPhotoIdx=0; render();">Warm Hout</button>
-            <button type="button" class="pill-btn ${STATE.detailStyle === "licht-rustig" ? "active" : ""}" onclick="STATE.detailStyle='licht-rustig'; STATE.detailPhotoIdx=0; render();">Licht &amp; Rustig</button>
+            <button type="button" class="pill-btn ${STATE.detailStyle === "warm-hout" ? "active" : ""}" onclick="openProduct(STATE.detailPkg,'warm-hout',STATE.detailRenovation)">Warm Hout</button>
+            <button type="button" class="pill-btn ${STATE.detailStyle === "licht-rustig" ? "active" : ""}" onclick="openProduct(STATE.detailPkg,'licht-rustig',STATE.detailRenovation)">Licht &amp; Rustig</button>
           </div>
         </div>
 
@@ -1055,12 +1048,12 @@ function renderProductDetail() {
           <label>Kies afwerking</label>
           <div class="radio-stack">
             <label class="radio-card ${!STATE.detailRenovation ? "selected" : ""}">
-              <input type="radio" name="det-fin" ${!STATE.detailRenovation ? "checked" : ""} onchange="STATE.detailRenovation=false; render();" />
-              <span><strong>Standaard (€ 0)</strong> — gecontroleerd &amp; gereinigd</span>
+              <input type="radio" name="det-fin" ${!STATE.detailRenovation ? "checked" : ""} onchange="openProduct(STATE.detailPkg,STATE.detailStyle,false)" />
+              <span><strong>Standaard (€ 0)</strong> — gecontroleerd en schoon, zonder nieuwe lak</span>
             </label>
             <label class="radio-card ${STATE.detailRenovation ? "selected" : ""}">
-              <input type="radio" name="det-fin" ${STATE.detailRenovation ? "checked" : ""} onchange="STATE.detailRenovation=true; render();" />
-              <span><strong>Laten renoveren (+ ${eur(pkg.renovationPrice)})</strong> — geschuurd &amp; gelakt via WSD Boxtel</span>
+              <input type="radio" name="det-fin" ${STATE.detailRenovation ? "checked" : ""} onchange="openProduct(STATE.detailPkg,STATE.detailStyle,true)" />
+              <span><strong>Laten renoveren (+ ${eur(pkg.renovationPrice)})</strong> — opgeknapt met watergedragen lak door WSD Boxtel</span>
             </label>
           </div>
         </div>
@@ -1146,7 +1139,7 @@ function swapSamenItem(cat) {
 
 async function copyShareLink() {
   try {
-    await navigator.clipboard.writeText("https://startklaar.nl/samen/GEZIN-24U");
+    await navigator.clipboard.writeText("https://dybe66.github.io/startklaar/v2/#/samen-kiezen");
     showToast("Voorbeeldlink gekopieerd. De demo deelt geen gegevens.");
   } catch {
     showToast("Kopiëren mislukt. Controleer de klembordtoegang.");
@@ -1176,7 +1169,7 @@ function renderSamenKiezen() {
         </div>
         <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
           <span class="timer-pill" id="live-timer">${formatRemainingTime()}</span>
-          <button type="button" class="btn btn-primary btn-sm" onclick="copyShareLink()">Kopieer voorbeeldlink</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copyShareLink()">Kopieer voorbeeldlink</button>${shareLink("samen-kiezen","Samen een kamer kiezen")}
           <button type="button" class="btn btn-secondary btn-sm" onclick="stopReservation()">Reservering uitzetten</button>
         </div>
       </div>
@@ -1232,7 +1225,7 @@ function renderSamenKiezen() {
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
         <div>
-          <h3 style="margin-bottom:0.25rem;">Live totaalprijs Winkelmand (excl. bezorging): ${eur(subtotal)}</h3>
+          <h3 style="margin-bottom:0.25rem;">Totaal winkelmand incl. btw: ${eur(subtotal + deliveryAdjustment())}</h3>
           <p class="small muted" style="margin:0;">Verwachte terugkoopwaarde na 2–4 jaar (20–30% in geld): <strong>${eur(minBuyback)} – ${eur(maxBuyback)}</strong>.</p>
         </div>
         <div class="actions" style="margin:0;">
@@ -1274,8 +1267,8 @@ function renderShowhoek() {
         <h2>2. Centrale Loods Boxtel</h2>
         <img src="images/studio/kamer-licht-rustig-studio.jpg" alt="Studio-opstelling Licht en Rustig" class="card-img" onclick="openLightbox('images/studio/kamer-licht-rustig-studio.jpg', 'Studio-opstelling Licht & Rustig')" />
         <ul style="margin:0 0 1rem 1.2rem; padding:0;">
-          <li>Centraal in de studentendriehoek <strong>’s-Hertogenbosch – Eindhoven – Tilburg</strong> (20–25 min).</li>
-          <li><strong>Gratis afhalen</strong> op donderdag &amp; zaterdag, of laten bezorgen &amp; monteren (€ 99 / € 129).</li>
+          <li>Centraal in de studentendriehoek <strong>Den Bosch – Eindhoven – Tilburg</strong> (20–25 min).</li>
+          <li>Gratis bezorging of € 25 korting bij <a href="#/bezorgen">afhalen in Boxtel</a> op donderdag en zaterdag.</li>
           <li>Renovaties worden uitgevoerd i.s.m. sociale werkplaats <strong>WSD Boxtel</strong>.</li>
         </ul>
         <p class="small muted"><strong>Retour:</strong> Binnen 14 dagen gratis terugbrengen in Boxtel of ophalen voor € 49.</p>
@@ -1291,7 +1284,7 @@ function renderShowhoek() {
 /* ---------- 7. QR-PRODUCTPASPOORT ---------- */
 function openQr(id) {
   STATE.qrId = id || "BOX-104";
-  navigate("/qr-paspoort");
+  navigate("/qr-paspoort/" + STATE.qrId);
 }
 
 function renderQrPaspoort() {
@@ -1308,7 +1301,7 @@ function renderQrPaspoort() {
         <span class="badge badge-sage" style="margin-bottom:0.4rem;">Gescand QR-Paspoort · ${item.id}</span>
         <h1 style="margin:0;">${item.name}</h1>
       </div>
-      <select aria-label="Kies ander QR-meubel" style="max-width:260px;" onchange="STATE.qrId = this.value; render();">
+      <select aria-label="Kies ander QR-meubel" style="max-width:260px;" onchange="openQr(this.value)">
         ${DATA.furniture.map((f) => `<option value="${f.id}" ${f.id === item.id ? "selected" : ""}>${f.id} — ${f.name}</option>`).join("")}
       </select>
     </div>
@@ -1327,7 +1320,7 @@ function renderQrPaspoort() {
               <tr><th>Afmetingen</th><td>${item.dims}</td></tr>
               <tr><th>Kwaliteitscheck</th><td>✓ ${item.check}</td></tr>
               <tr><th>Gebruikssporen</th><td>${item.condition}</td></tr>
-              <tr><th>Voorraad</th><td>${item.stock}</td></tr>
+              <tr><th>Voorraad</th><td>${stockLabel(item.id)}</td></tr>
               <tr><th>Losse prijs</th><td><strong>${eur(item.price)}</strong> (of onderdeel van Pakket Basis € 499)</td></tr>
               <tr><th>Zekerheid</th><td>12 mnd garantie · 20–30% terugkoop in geld na 2–4 jr</td></tr>
             </tbody>
@@ -1335,7 +1328,7 @@ function renderQrPaspoort() {
         </div>
         <div class="actions">
           <button type="button" class="btn btn-primary" onclick="addFurnitureToCart('${item.id}'); navigate('/winkelmand');">Zet in Winkelmand (${eur(item.price)})</button>
-          <button type="button" class="btn btn-secondary" onclick="openProduct('basis', '${item.style === "Warm Hout" ? "warm-hout" : "licht-rustig"}')">Bekijk compleet pakket (€ 499)</button>
+          <button type="button" class="btn btn-secondary" onclick="openProduct('basis', '${item.style === "Warm Hout" ? "warm-hout" : "licht-rustig"}')">Bekijk Pakket Basis (€ 499)</button>
           <a href="#/showhoek" class="btn btn-secondary">← Terug naar Showhoek</a>
         </div>
       </div>
@@ -1344,16 +1337,12 @@ function renderQrPaspoort() {
 }
 
 /* ---------- 8. WINKELMAND (ALLEEN "WINKELMAND" + APARTE 24U RESERVERINGSKNOP) ---------- */
-function checkPostcode(val) {
-  STATE.postcode = val;
-  const digits = val.replace(/\D/g, "").slice(0, 4);
-  const num = Number(digits);
-  // Driehoek Den Bosch (52xx), Boxtel (528x), Tilburg (50xx), Eindhoven (56xx)
-  STATE.postcodeValid = digits.length === 4 && ((num >= 5000 && num <= 5399) || (num >= 5500 && num <= 5799));
-  render();
+function submitOrder() {
+  if (navigator.locks) return navigator.locks.request("startklaar-checkout", confirmOrder);
+  return confirmOrder();
 }
 
-function submitOrder() {
+function confirmOrder() {
   if (STATE.cart.length === 0) {
     showToast("Je Winkelmand is leeg.");
     return;
@@ -1362,33 +1351,34 @@ function submitOrder() {
     showToast("Vink eerst de voorwaarden en het retourbeleid aan.");
     return;
   }
-  const deliveryCost = getDeliveryCost();
+  if (!bookOrder()) return;
+  const deliveryCost = deliveryAdjustment();
   const total = getCartSubtotal() + deliveryCost;
   STATE.lastOrder = {
     orderNumber: "SK-2026-" + String(Math.floor(1000 + Math.random() * 8999)),
     items: [...STATE.cart],
-    deliveryLabel:
-      STATE.delivery === "afhalen"
-        ? "Gratis afhalen bij loods Boxtel"
-        : STATE.delivery === "bezorgen-trap"
-        ? "Bezorgen & monteren zonder lift (€ 129)"
-        : "Bezorgen & monteren begane grond/lift (€ 99)",
+    deliveryLabel: STATE.delivery === "afhalen" ? "Afhalen in Boxtel (− € 25)" : "Gratis bezorging in " + deliveryCity(),
     timeslot: STATE.timeslot,
     total,
     payment: STATE.payment,
     email: STATE.customerEmail
   };
+  registerConversion(total);
+  STATE.timeslot = "";
   STATE.termsAccepted = false;
+  STATE.delivery = "bezorgen";
+  STATE.postcode = "5211 AB";
   STATE.cart = [];
   STATE.reservationActive = false;
   STATE.reservationEndsAt = null;
   updateCartBadge();
+  saveHold();
   navigate("/bestelling-bevestigd");
 }
 
 function renderWinkelmand() {
   const subtotal = getCartSubtotal();
-  const deliveryCost = STATE.cart.length > 0 ? getDeliveryCost() : 0;
+  const deliveryCost = deliveryAdjustment();
   const grandTotal = subtotal + deliveryCost;
   const minBuyback = Math.round(getCartFurnitureValue() * 0.2);
   const maxBuyback = Math.round(getCartFurnitureValue() * 0.3);
@@ -1433,61 +1423,22 @@ function renderWinkelmand() {
           </div>
 
           <div class="card section">
-            <h2>2. Postcodecheck &amp; Levering</h2>
-            <div class="field-group">
-              <label for="wm-postcode">Postcode bestemming (studentenkamer)</label>
-              <input id="wm-postcode" type="text" value="${STATE.postcode}" placeholder="Bijv. 5211 AB" onchange="checkPostcode(this.value)" />
-              <p class="small" style="margin-top:0.35rem; color:${STATE.postcodeValid ? "var(--primary-mid)" : "#8C3B1A"};">
-                ${STATE.postcodeValid ? "✓ Binnen ons vaste bezorggebied (driehoek Den Bosch – Eindhoven – Tilburg)." : "⚠ Buiten de standaard driehoek — kies gratis afhalen in Boxtel of neem contact op."}
-              </p>
-            </div>
-
-            <div class="field-group">
-              <label>Kies leveringsoptie</label>
-              <div class="radio-stack">
-                <label class="radio-card ${STATE.delivery === "afhalen" ? "selected" : ""}">
-                  <input type="radio" name="del" ${STATE.delivery === "afhalen" ? "checked" : ""} onchange="STATE.delivery='afhalen'; render();" />
-                  <span><strong>Gratis afhalen bij centrale loods Boxtel — € 0</strong><br><span class="small muted">Op afspraak (donderdag &amp; zaterdag)</span></span>
-                </label>
-                <label class="radio-card ${STATE.delivery === "bezorgen" ? "selected" : ""}">
-                  <input type="radio" name="del" ${STATE.delivery === "bezorgen" ? "checked" : ""} onchange="STATE.delivery='bezorgen'; render();" />
-                  <span><strong>Bezorgen &amp; monteren (begane grond of met lift) — € 99</strong><br><span class="small muted">Met elektrische bus op vaste rijdag</span></span>
-                </label>
-                <label class="radio-card ${STATE.delivery === "bezorgen-trap" ? "selected" : ""}">
-                  <input type="radio" name="del" ${STATE.delivery === "bezorgen-trap" ? "checked" : ""} onchange="STATE.delivery='bezorgen-trap'; render();" />
-                  <span><strong>Bezorgen &amp; monteren (zonder lift, + € 30 tiltoeslag) — € 129</strong><br><span class="small muted">Inclusief naar boven tillen &amp; monteren</span></span>
-                </label>
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label for="wm-slot">Kies vaste rijdag &amp; tijdslot</label>
-              <select id="wm-slot" onchange="STATE.timeslot = this.value;">
-                <option ${STATE.timeslot === "Donderdag 18 aug (09:00–13:00)" ? "selected" : ""}>Donderdag 18 aug (09:00–13:00)</option>
-                <option ${STATE.timeslot === "Zaterdag 20 aug (13:00–17:00)" ? "selected" : ""}>Zaterdag 20 aug (13:00–17:00)</option>
-                <option ${STATE.timeslot === "Donderdag 25 aug (09:00–13:00)" ? "selected" : ""}>Donderdag 25 aug (09:00–13:00)</option>
-              </select>
-            </div>
+            ${deliveryForm()}
           </div>
-
           <div class="card">
             <h2>3. Gegevens besteller &amp; betaling</h2>
             <div class="grid-2">
               <div class="field-group">
                 <label for="wm-name">Naam</label>
-                <input id="wm-name" type="text" value="${STATE.customerName}" oninput="STATE.customerName=this.value" />
+                <input id="wm-name" type="text" value="${escapeInput(STATE.customerName)}" oninput="STATE.customerName=this.value" />
               </div>
               <div class="field-group">
                 <label for="wm-email">E-mailadres</label>
-                <input id="wm-email" type="email" value="${STATE.customerEmail}" oninput="STATE.customerEmail=this.value" />
+                <input id="wm-email" type="email" value="${escapeInput(STATE.customerEmail)}" oninput="STATE.customerEmail=this.value" />
               </div>
             </div>
             <div class="field-group">
-              <label>Betaalmethode</label>
-              <div class="pill-group">
-                <button type="button" class="pill-btn ${STATE.payment === "iDEAL" ? "active" : ""}" onclick="STATE.payment='iDEAL'; render();">iDEAL</button>
-                <button type="button" class="pill-btn ${STATE.payment === "Bankoverschrijving" ? "active" : ""}" onclick="STATE.payment='Bankoverschrijving'; render();">Bankoverschrijving</button>
-              </div>
+              <strong>Betalen met iDEAL</strong> · demobestelling
             </div>
           </div>
         </div>
@@ -1495,34 +1446,34 @@ function renderWinkelmand() {
         <div>
           <div class="card" style="position: sticky; top: 88px;">
             <h2>Overzicht &amp; Totaalprijs</h2>
-            <div class="table-plain" style="margin-bottom: 1rem;">
+            <div class="table-plain" style="margin-bottom: 0.75rem;">
               <table>
                 <tbody>
                   <tr><td>Subtotaal selectie</td><td>${eur(subtotal)}</td></tr>
-                  <tr><td>Levering</td><td>${deliveryCost === 0 ? "Gratis (€ 0)" : eur(deliveryCost)}</td></tr>
+                  ${deliveryCost ? "<tr><td>Afhaalkorting Boxtel</td><td>− € 25</td></tr>" : ""}
                   <tr><th>Totaal (incl. btw / margeregeling)</th><th>${eur(grandTotal)}</th></tr>
                 </tbody>
               </table>
             </div>
 
-            <p class="small muted">
-              <strong>Verwachte terugkoopwaarde (20–30% na 2–4 jr):</strong> ${eur(minBuyback)} – ${eur(maxBuyback)} in echt geld + gratis ophalen.
-            </p>
+            <label style="display:flex; gap:0.55rem; align-items:flex-start; margin-bottom:0.75rem; cursor:pointer; font-size:0.9rem;">
+              <input type="checkbox" ${STATE.termsAccepted ? "checked" : ""} onchange="STATE.termsAccepted=this.checked; render();" style="margin-top:0.2rem; accent-color:var(--primary);" />
+              <span>Ik ga akkoord met de algemene voorwaarden &amp; het retourbeleid.</span>
+            </label>
 
-            <div class="notice notice-sage small">
+            <button type="button" class="btn btn-primary btn-block" style="margin-bottom: 0.9rem;" onclick="submitOrder()">Demobestelling bevestigen (${eur(grandTotal)})</button>
+
+            <div class="notice notice-sage small" style="margin-bottom: 0.65rem;">
               ✓ 14 dagen wettelijke bedenktijd (verzegeld matras uitgezonderd na openen zegel)<br>
               ✓ Gratis terugbrengen in Boxtel of ophalen voor € 49<br>
               ✓ 12 maanden Startklaar-garantie
             </div>
 
-            <label style="display:flex; gap:0.55rem; align-items:flex-start; margin-bottom:1rem; cursor:pointer; font-size:0.92rem;">
-              <input type="checkbox" ${STATE.termsAccepted ? "checked" : ""} onchange="STATE.termsAccepted=this.checked; render();" style="margin-top:0.25rem; accent-color:var(--primary);" />
-              <span>Ik ga akkoord met de algemene voorwaarden &amp; het retourbeleid.</span>
-            </label>
+            <p class="small muted" style="margin-bottom: 0.9rem;">
+              <strong>Verwachte terugkoopwaarde (20–30% na 2–4 jr):</strong> ${eur(minBuyback)} – ${eur(maxBuyback)} in echt geld + gratis ophalen.
+            </p>
 
-            <button type="button" class="btn btn-primary btn-block" onclick="submitOrder()">Demobestelling bevestigen (${eur(grandTotal)})</button>
-
-            <hr style="border:none; border-top:1px solid var(--border); margin: 1.25rem 0;" />
+            <hr style="border:none; border-top:1px solid var(--border); margin: 0.9rem 0;" />
 
             <div class="notice" style="margin-bottom: 0.75rem;">
               <strong>Nog even overleggen met ouder of kind?</strong><br>
@@ -1545,9 +1496,9 @@ function renderBevestigd() {
   const o = STATE.lastOrder || {
     orderNumber: "SK-2026-0042",
     items: [{ title: "Pakket Basis — Warm Hout" }],
-    deliveryLabel: "Bezorgen & monteren begane grond/lift (€ 99)",
+    deliveryLabel: "Gratis bezorging in Den Bosch",
     timeslot: "Donderdag 18 aug (09:00–13:00)",
-    total: 598,
+    total: 499,
     payment: "iDEAL",
     email: "erik@voorbeeld.nl"
   };
@@ -1561,7 +1512,7 @@ function renderBevestigd() {
 
     <div class="card" style="max-width: 760px; margin: 0 auto;">
       <span class="badge badge-sage" style="margin-bottom:0.75rem;">✓ Demobestelling bevestigd</span>
-      <h1>Bedankt! Je Startklaar-bestelling staat vast</h1>
+      <h1>Bedankt voor je demobestelling</h1>
       <p class="muted">Dit is een oefenbestelling. Er is geen betaling gedaan of e-mail verstuurd.</p>
 
       <div class="table-plain" style="margin: 1.25rem 0;">
@@ -1571,13 +1522,18 @@ function renderBevestigd() {
             <tr><th>Bestelde items</th><td>${o.items.map((i) => i.title).join(", ")}</td></tr>
             <tr><th>Levering</th><td>${o.deliveryLabel}</td></tr>
             <tr><th>Gekozen tijdslot</th><td>${o.timeslot}</td></tr>
-            <tr><th>Betaald totaal</th><td><strong>${eur(o.total)}</strong> (${o.payment})</td></tr>
+            <tr><th>Totaal incl. btw</th><td><strong>${eur(o.total)}</strong> (${o.payment})</td></tr>
             <tr><th>Nazorg &amp; garantie</th><td>12 maanden Startklaar-garantie · Korte CRM check-in 7 dagen na levering</td></tr>
             <tr><th>Circulaire terugkoop</th><td>Na 2–4 jaar met 1 klik aanmelden voor 20–30% terugkoop in geld + gratis ophalen</td></tr>
           </tbody>
         </table>
       </div>
 
+      <details class="card disclosure"><summary>Voorbeeld van je e-mail en WhatsApp-bericht</summary>
+        <p>Bestelling ${o.orderNumber} · ${o.deliveryLabel} · ${o.timeslot}.</p>
+        <p>${o.deliveryLabel.startsWith("Afhalen") ? "Neem je bestelnummer mee naar de loods in Boxtel. Het adres volgt bij de afspraak." : "Houd de kamersleutel bij de hand. Op de rijdag krijg je een update via WhatsApp of e-mail."}</p>
+        <p>Na een week vragen we of alles naar wens is en kun je een review achterlaten.</p>
+      </details>
       <div class="actions">
         <a href="#/" class="btn btn-primary">Terug naar Home</a>
         <a href="#/terugkoop" class="btn btn-secondary">Bekijk hoe terugkoop werkt</a>
@@ -1731,19 +1687,28 @@ function render() {
 
   if (route === "/" || route === "") {
     app.innerHTML = renderHome();
+  } else if (extraPages[route]) {
+    app.innerHTML = extraPages[route]();
   } else if (route === "/ai-hulp") {
     app.innerHTML = renderAiHulp();
   } else if (route === "/pakketten" || route === "/meubels") {
     app.innerHTML = renderPakketten(route === "/meubels");
     app.querySelector(".search-bar input").value = STATE.search;
   } else if (route.startsWith("/product")) {
+    const [, , pkg, style, finish] = route.split("/");
+    if (Object.hasOwn(DATA.packages, pkg) && Object.hasOwn(DATA.styles, style)) {
+      STATE.detailPkg = pkg;
+      STATE.detailStyle = style;
+      STATE.detailRenovation = finish === "renovatie";
+    }
     app.innerHTML = renderProductDetail();
   } else if (route === "/samen-kiezen") {
     app.innerHTML = renderSamenKiezen();
   } else if (route === "/showhoek") {
-    app.innerHTML = renderShowhoek();
+    app.innerHTML = renderShowhoek() + stockList();
   } else if (route.startsWith("/qr-paspoort")) {
-    app.innerHTML = renderQrPaspoort();
+    STATE.qrId = DATA.furniture.find(i => i.id === route.split("/")[2])?.id || "BOX-104";
+    app.innerHTML = renderQrPaspoort() + passportLinks(STATE.qrId);
   } else if (route === "/winkelmand" || route === "/checkout") {
     app.innerHTML = renderWinkelmand();
   } else if (route === "/bestelling-bevestigd") {
@@ -1757,13 +1722,15 @@ function render() {
       <a href="#/showhoek" class="btn btn-secondary">Bekijk de showhoek</a></div>
       ${renderFaq()}`;
   } else if (route === "/partners") {
-    app.innerHTML = renderPartners();
+    app.innerHTML = renderPartners() + channelReport();
   } else {
     app.innerHTML = renderHome();
   }
+  refreshStockButtons(app);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  startDemo();
   const menuBtn = document.getElementById("mobile-menu-btn");
   const nav = document.getElementById("main-nav");
   menuBtn.addEventListener("click", () => setMobileMenuOpen(!nav.classList.contains("open")));
@@ -1792,6 +1759,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (STATE.reservationActive && Date.now() >= STATE.reservationEndsAt) {
       STATE.reservationActive = false;
       STATE.reservationEndsAt = null;
+      saveHold();
       if (["/samen-kiezen", "/winkelmand", "/checkout"].includes(getRoute())) render();
       showToast("De reservering van 24 uur is afgelopen.");
     }
