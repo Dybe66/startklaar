@@ -1,0 +1,19 @@
+body.demo-locked > :not(#demo-access, noscript) { display:none !important; }
+#demo-access {
+  min-height:100vh; min-height:100dvh;
+  display:grid; place-items:center; padding:1rem;
+  background:linear-gradient(130deg,var(--sage),var(--wood));
+}
+#demo-access form {
+  width:min(100%,26rem); padding:clamp(1.25rem,5vw,2.4rem);
+  background:var(--surface); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md); border:1px solid var(--sage-border);
+}
+#demo-access img { width:8rem; margin-bottom:1.2rem; }
+#demo-access h1 { font-size:1.65rem; }
+#demo-access p { color:var(--text-muted); margin-bottom:1.2rem; }
+#demo-access label { display:block; font-weight:600; }
+#demo-access input { width:100%; min-width:0; margin:.35rem 0; padding:.75rem; border:1px solid #77867e; border-radius:var(--radius-sm); font:inherit; }
+#demo-access input:focus { outline:2px solid var(--primary-mid); outline-offset:2px; }
+#demo-error { font-size:.94rem; color:#923c23; }
+#demo-access button { width:100%; margin-top:1rem; }
